@@ -1,0 +1,149 @@
+{
+  "name": "Industry Next",
+  "url": "https://www.industrynext.xyz/",
+  "description": "An independent AI and creative studio in El Segundo, California.",
+  "guidance": "Use GET to read these public resources. Dates and terms belong to each source. Publishing, submitting an inquiry, joining a room or using a wallet is a separate action that requires user intent.",
+  "text": "https://www.industrynext.xyz/llms.txt",
+  "sitemap": "https://www.industrynext.xyz/sitemap.xml",
+  "sections": [
+    {
+      "name": "Studio",
+      "links": [
+        {
+          "title": "Industry Next",
+          "url": "https://www.industrynext.xyz/",
+          "description": "An independent AI and creative studio in El Segundo, California."
+        },
+        {
+          "title": "Studio services",
+          "url": "https://www.industrynext.xyz/services/",
+          "description": "Browse the work and how to start a project.",
+          "json": "https://www.industrynext.xyz/services.json"
+        },
+        {
+          "title": "Agent services",
+          "url": "https://www.industrynext.xyz/agents/",
+          "description": "Read the Hoydich General Store service catalog and terms.",
+          "json": "https://www.industrynext.xyz/agents.json"
+        },
+        {
+          "title": "AI working sessions",
+          "url": "https://www.industrynext.xyz/help/",
+          "description": "See the session format and preparation notes.",
+          "json": "https://www.industrynext.xyz/help.json"
+        },
+        {
+          "title": "Expert network",
+          "url": "https://www.industrynext.xyz/experts/",
+          "description": "Read the public guide to the network.",
+          "json": "https://www.industrynext.xyz/experts.json"
+        }
+      ]
+    },
+    {
+      "name": "Build and play",
+      "links": [
+        {
+          "title": "Open Studio",
+          "url": "https://www.industrynext.xyz/make/",
+          "description": "Make a CC0 Noun with the studio tools."
+        },
+        {
+          "title": "Made",
+          "url": "https://www.industrynext.xyz/made/",
+          "description": "Browse public works and their remix histories."
+        },
+        {
+          "title": "Drum Nouns Jam",
+          "url": "https://www.industrynext.xyz/jam/",
+          "description": "Play a shared drum room. Collectible features use a Tezos test network."
+        },
+        {
+          "title": "Product desk",
+          "url": "https://www.industrynext.xyz/product/",
+          "description": "Read the product desk’s responsibilities and public notes.",
+          "json": "https://www.industrynext.xyz/product.json"
+        },
+        {
+          "title": "The Desk",
+          "url": "https://www.industrynext.xyz/desk/",
+          "description": "Organize tasks on your device. Local task data is private to that browser.",
+          "json": "https://www.industrynext.xyz/desk.json"
+        }
+      ]
+    },
+    {
+      "name": "Research and learning",
+      "links": [
+        {
+          "title": "AI Thesis Atlas",
+          "url": "https://www.industrynext.xyz/ai-thesis-atlas/",
+          "description": "Explore 25 perspectives on AI."
+        },
+        {
+          "title": "Communications Lab",
+          "url": "https://www.industrynext.xyz/communications-lab/",
+          "description": "Study 12 communications project briefs.",
+          "json": "https://www.industrynext.xyz/communications-lab/briefs.json"
+        },
+        {
+          "title": "Nouns Money Workshop",
+          "url": "https://www.industrynext.xyz/communications-lab/nouns-money/",
+          "description": "Visit the art-note production desk."
+        },
+        {
+          "title": "AI and MCP Toolchain Atlas",
+          "url": "https://www.industrynext.xyz/ai-tools-mcp/",
+          "description": "Browse tools and compare local setups.",
+          "json": "https://www.industrynext.xyz/ai-tools-mcp.json"
+        },
+        {
+          "title": "Local hardware",
+          "url": "https://www.industrynext.xyz/hardware/",
+          "description": "Explore open local communication projects.",
+          "json": "https://www.industrynext.xyz/hardware.json"
+        },
+        {
+          "title": "Starting Line",
+          "url": "https://www.industrynext.xyz/early-career/",
+          "description": "Find material for interns and recent graduates."
+        }
+      ]
+    },
+    {
+      "name": "Related projects",
+      "links": [
+        {
+          "title": "El Segundo",
+          "url": "https://elsegundo.xyz/agents.json",
+          "description": "Local sources and conditions."
+        },
+        {
+          "title": "PointCast",
+          "url": "https://pointcast.xyz/for-agents.json",
+          "description": "Public blocks and participation rules."
+        },
+        {
+          "title": "Office Noun",
+          "url": "https://officenoun.xyz/",
+          "description": "Daily CC0 art and office projects."
+        },
+        {
+          "title": "Nouns Money",
+          "url": "https://nounsmoney.xyz/",
+          "description": "Collectible art notes."
+        },
+        {
+          "title": "Tone Bloom",
+          "url": "https://tonebloom.xyz/",
+          "description": "Browser instruments and listening rooms."
+        },
+        {
+          "title": "Drum Chain",
+          "url": "https://pointcast-drum-chain.mhoydich.chatgpt.site/agents.json",
+          "description": "Read the public rhythm relay and its rules."
+        }
+      ]
+    }
+  ]
+}
