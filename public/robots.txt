@@ -1,3 +1,5 @@
+# Public reading guide: https://www.industrynext.xyz/llms.txt
+# Resource directory: https://www.industrynext.xyz/discovery.json
 User-agent: *
 Allow: /
 
