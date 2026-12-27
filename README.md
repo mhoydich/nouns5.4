@@ -49,6 +49,18 @@ The app now exposes two dynamic routes that the mint flow uses:
 
 This keeps minted NFTs pointing at a stable image URL and metadata URL hosted by the same project instead of stuffing a huge SVG payload directly into the token metadata map.
 
+## Put a change on www.industrynext.xyz
+
+Merging to `main` updates the GitHub copy (`mhoydich.github.io/nouns5.4`). It doesn't change www.
+
+To put a commit on www, set `commit` in `sister-sites/industrynext.json` in
+[mhoydich/pointcast](https://github.com/mhoydich/pointcast/tree/main/sister-sites) and merge that. GitHub builds the
+commit, tries it at a test address, checks it, and then puts it live. To go back, put the old commit back. It needs no
+laptop and no Cloudflare sign-in.
+
+`npm run cf:deploy` still works from a signed-in machine. Keep it for emergencies: it puts up whatever is on that
+machine, and the list above then no longer says what's live.
+
 ## Cloudflare Pages
 
 The deployed site still publishes `public/`, but the browser client is now generated from `src/app.js`, so Cloudflare Pages should run the build before serving the output directory.
