@@ -1,7 +1,7 @@
 import { desk } from "./data.js";
 import { watch } from "./watch.js";
 import {
-  CLOCKS, FOUR, MIN, HOUR, DAY, cents, dailyMoves, list, move, number, offBy,
+  CLOCKS, FOUR, MIN, HOUR, DAY, cents, exactly, dailyMoves, list, move, number, offBy,
   pegs, plural, price, sendCosts, unusual, waitSentence
 } from "./sums.js";
 import * as furniture from "./furniture.js";
@@ -139,7 +139,7 @@ function mountQuotes() {
     (ctx, w, h, points, i) => seriesPlot(ctx, w, h, points, i, { format: value => compact.format(value) }),
     point => point.close ? `${point.day} UTC · ${amount(point.value)}` : `${timeLabel(point.at, { date: true })} · ${amount(point.value)}`);
   const hill = scrub($("year-chart"), $("year-readout"), distribution, point => {
-    if (point.marker === "today") return `Today · ${move(point.pct)} over 24 hours`;
+    if (point.marker === "today") return `Now · ${move(point.pct)} over 24 hours`;
     if (point.marker === "threshold") return `${point.label} · ${move(Math.abs(point.pct)).replace(/^\+/, "")} either way`;
     return `${point.day} UTC · ${move(point.pct)} · ${price(point.prev)} to ${price(point.close)}`;
   });
@@ -172,9 +172,9 @@ function mountQuotes() {
     { label: "Price", desc: true, value: coin => positive(coin.price) ? coin.price : null,
       render: coin => el("span", { title: positive(coin.price) ? null : "Price unavailable" },
         positive(coin.price) ? price(coin.price) : "—") },
-    returnColumn("1 hour", "h1", "board-market-hour"),
-    returnColumn("24 hours", "d1"),
-    returnColumn("7 days", "d7")
+    returnColumn("Hour", "h1", "board-market-hour"),
+    returnColumn("Day", "d1"),
+    returnColumn("Week", "d7")
   ], {
     className: "board-market-table",
     label: "Market prices and returns",
@@ -213,7 +213,7 @@ function mountQuotes() {
     if ([...picker.options].some(option => option.value === coin.id)) picker.value = coin.id;
     text($("coin-name"), coin.name);
     text($("coin-price"), positive(coin.price) ? price(coin.price) : "Price unavailable");
-    text($("coin-today"), finite(coin.d1) ? `${move(coin.d1)} today` : "Move unavailable");
+    text($("coin-today"), finite(coin.d1) ? `${move(coin.d1)} in 24 hours` : "Move unavailable");
     $("coin-price").classList.toggle("board-unavailable", !positive(coin.price));
     $("coin-price").classList.toggle("is-late", late(quote));
     $("coin-today").classList.toggle("is-late", late(quote));
@@ -251,7 +251,7 @@ function mountQuotes() {
       daily = dailyMoves(dated).filter(point => finite(point.pct));
     }
     const comparison = finite(coin.d1) ? unusual(coin.d1, daily) : null;
-    const verdict = comparison ? `${plural(comparison.larger, "day")} moved further.`
+    const verdict = comparison ? comparison.sentence
       : daily.length ? "The 24-hour move is unavailable for comparison." : "Daily comparison unavailable.";
     text($("coin-verdict"), found ? verdict : `${requested.slice(0, 40)} unavailable. ${verdict}`);
     $("coin-verdict").classList.toggle("is-late", late(year) || late(quote));
@@ -268,7 +268,7 @@ function mountQuotes() {
         if (comparison) {
           points.splice(points.findIndex(point => magnitude(point) > Math.abs(coin.d1)) < 0
             ? points.length : points.findIndex(point => magnitude(point) > Math.abs(coin.d1)),
-          0, { marker: "today", label: "Today", pct: coin.d1 });
+          0, { marker: "today", label: "Now", pct: coin.d1 });
         }
       }
       hill(points, points.length
@@ -320,8 +320,8 @@ function mountFees(detail) {
       const valid = finite(row.usd) && row.usd >= 0;
       const total = valid ? row.usd * 100 : null;
       const problem = fees?.trouble || quotes[row.id]?.trouble || "Payment estimate unavailable";
-      setFigure(one, valid ? cents(row.usd) : "—", valid ? null : problem);
-      setFigure(hundred, finite(total) ? total >= 1 ? dollars.format(total) : cents(total) : "—",
+      setFigure(one, valid ? exactly(row.usd) : "—", valid ? null : problem);
+      setFigure(hundred, finite(total) ? total >= 1 ? dollars.format(total) : exactly(total) : "—",
         finite(total) ? null : problem);
       const stale = late(fees) || late(quotes[row.id]);
       one.classList.toggle("is-late", stale);
@@ -451,7 +451,7 @@ function mountClocks(detail) {
       el("p", {}, finite(b?.median) ? `Typical recorded gap ${number(b.median, b.median < 10 ? 1 : 0)} seconds.`
         : "Typical gap unavailable."),
       ...(gaps.length ? [el("p", { class: "board-ink" }, `Recorded gaps, newest first · ${gaps.map(gap => `${number(gap, 1)} s`).join(" · ")}`)] : []),
-      el("p", {}, "Hatching marks time without readings. This browser keeps up to four completed Bitcoin intervals and up to four hours of cuts per interval."),
+      el("p", {}, "Hatching marks time this page wasn't watching. This browser keeps up to four completed Bitcoin intervals and up to four hours of cuts per interval."),
       sourceLine({ ...r, source: provider, at: b?.at, value: b?.height }, "Last block"));
   }
 
@@ -598,20 +598,27 @@ function mountClocks(detail) {
       return;
     }
     const order = ["solana", "tezos", "ethereum", "bitcoin"];
+    // Only claim the time somebody was watching. In the first minute that's however long the page has been open.
+    const watched = Math.min(...order.map(id => {
+      const span = view.lanes[id].coverage.at(-1);
+      return span && view.to - span[1] < 1000 ? view.to - span[0] : Infinity;
+    }));
+    const window = mode === "minute" && watched < MIN - 1000 ? Math.max(1000, watched) : view.to - view.from;
     const entries = order.map((id, i) => {
       const coin = FOUR.find(item => item.id === id);
       const lane = view.lanes[id];
-      if (!lane.coverage.length && !lane.stamps.length) return `${coin.name} unavailable`;
-      const count = id === "bitcoin" && mode !== "minute" ? Math.max(0, lane.stamps.length - 1) : lane.stamps.length;
-      return `${coin.name}${i === 0 ? " made" : ""} ${count ? i === 0 ? plural(count, "block") : number(count) : "none"}`;
+      const stamps = lane.stamps.filter(at => at >= view.to - window);
+      if (!lane.coverage.length && !stamps.length) return `${coin.name}'s count is still to come`;
+      const count = id === "bitcoin" && mode !== "minute" ? Math.max(0, stamps.length - 1) : stamps.length;
+      return `${coin.name}${i === 0 ? " made" : ""} ${count ? i === 0 ? plural(count, "block") : number(count) : i === 0 ? "no blocks" : "none"}`;
     });
     const once = mode !== "minute" || order.some(id => {
       const coverage = view.lanes[id].coverage;
       return coverage.length !== 1 || coverage[0][0] > view.from || coverage[0][1] < view.to;
     });
-    const summary = mode === "minute" ? `In this minute ${list(entries)}.`
+    const summary = mode === "minute" ? `In the last ${window >= MIN - 1000 ? "minute" : elapsed(window)} ${list(entries)}.`
       : `Over ${elapsed(view.to - view.from)}, ${list(entries)}.`;
-    text($("block-summary"), `${summary}${once ? " Hatching marks time without readings." : ""}`);
+    text($("block-summary"), `${summary}${once ? " Hatching marks time this page wasn't watching." : ""}`);
   }
 
   function requestPaint() {
