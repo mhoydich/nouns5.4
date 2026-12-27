@@ -2,6 +2,7 @@ import { build } from "esbuild";
 import { readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { insertBefore, quietSections, startsItsLine } from "./open-ad-network-pages.mjs";
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(scriptDir, "..");
@@ -61,9 +62,7 @@ async function htmlFiles(directory) {
 }
 
 for (const htmlFile of await htmlFiles(publicDir)) {
-  // Educational lab pages and the display-only shelf do not load ad-network scripts or collect activity.
-  // Two Bells shows prices, so nothing is advertised beside them.
-  if (["communications-lab", "ai-thesis-atlas", "shelf", "two-bells"].some(section => htmlFile.startsWith(resolve(publicDir, section) + "/"))) continue;
+  if (quietSections.some(section => htmlFile.startsWith(resolve(publicDir, section) + "/"))) continue;
   const html = await readFile(htmlFile, "utf8");
   if (html.includes(networkMarker) && !networkMountPattern.test(html)) {
     throw new Error(`Cannot update open ad network mount in ${htmlFile}`);
@@ -93,12 +92,10 @@ for (const htmlFile of await htmlFiles(publicDir)) {
   const bodyCloseIndex = nextHtml.lastIndexOf(bodyClose);
   if (bodyCloseIndex === -1) throw new Error(`Cannot find closing body for open ad network in ${htmlFile}`);
   const footerCloseIndex = nextHtml.lastIndexOf(footerClose);
-  const mountCloseIndex = footerCloseIndex === -1 ? bodyCloseIndex : footerCloseIndex;
-  const mountIndex = nextHtml.lastIndexOf("\n", mountCloseIndex) + 1;
-  nextHtml = `${nextHtml.slice(0, mountIndex)}${networkMountElement}\n${nextHtml.slice(mountIndex)}`;
-
-  const bodyCloseAfterMount = nextHtml.lastIndexOf(bodyClose);
-  const scriptIndex = nextHtml.lastIndexOf("\n", bodyCloseAfterMount) + 1;
-  nextHtml = `${nextHtml.slice(0, scriptIndex)}${networkScriptElement}\n${nextHtml.slice(scriptIndex)}`;
+  // Last thing in the footer; just above it when the footer has no line to spare.
+  const mountIndex = footerCloseIndex === -1 ? bodyCloseIndex
+    : startsItsLine(nextHtml, footerCloseIndex) ? footerCloseIndex : nextHtml.lastIndexOf("<footer", footerCloseIndex);
+  nextHtml = insertBefore(nextHtml, mountIndex, networkMountElement);
+  nextHtml = insertBefore(nextHtml, nextHtml.lastIndexOf(bodyClose), networkScriptElement);
   if (nextHtml !== html) await writeFile(htmlFile, nextHtml);
 }
