@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { buildSkyPassFeed, parseTle, predictPasses, SKY_OBSERVER } from "../functions/_lib/sky-pass.js";
+import { buildSkyPassFeed, elementsDate, parseTle, predictPasses, SKY_OBSERVER } from "../functions/_lib/sky-pass.js";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 const [html, css, script, machineText, home, hardware, hardwareText, headers, sitemap, manifestText, apiSource, og] = await Promise.all([
@@ -91,13 +91,37 @@ assert.ok(predicted.length >= 1, "fixed TLE should produce at least one El Segun
 assert.ok(predicted.every((pass) => pass.maxElevationDegrees >= 10));
 assert.ok(predicted.every((pass) => new Date(pass.riseAt) < new Date(pass.setAt)));
 
-const mockFetch = async () => new Response(fixedTleText, { status: 200, headers: { "Content-Type": "text/plain" } });
-const feed = await buildSkyPassFeed({ fetchImpl: mockFetch, now: new Date("2026-08-03T12:00:00.000Z") });
+assert.equal(elementsDate(fixedTle).toISOString().slice(0, 16), "2026-08-03T19:06");
+
+const at = new Date("2026-08-03T12:00:00.000Z");
+const [, line1, line2] = fixedTleText.split("\n");
+const asked = [];
+const answer = (satnogs, celestrak) => async (url) => {
+  const { hostname } = new URL(url);
+  asked.push(hostname);
+  return hostname === "db.satnogs.org" ? satnogs() : celestrak();
+};
+const fromSatnogs = () => Response.json([{ tle0: "0 X", tle1: line1, tle2: line2 }]);
+const fromCelestrak = () => new Response(fixedTleText);
+const refused = () => new Response("no", { status: 403 });
+
+const feed = await buildSkyPassFeed({ fetchImpl: answer(fromSatnogs, fromCelestrak), now: at });
 assert.equal(feed.schemaVersion, "industrynext.sky-pass.v1");
 assert.equal(feed.status, "predicted");
 assert.equal(feed.observer.name, "El Segundo, California");
 assert.equal(feed.sources.length, 3);
+assert.ok(feed.sources.every((source) => source.keptBy === "SatNOGS" && source.elementsFrom.startsWith("2026-08-03")));
+assert.deepEqual(new Set(asked), new Set(["db.satnogs.org"]), "CelesTrak is left alone while SatNOGS answers");
+assert.match(feed.prediction.model, /kept by SatNOGS$/);
 assert.ok(feed.passes.length >= 1);
 assert.match(feed.prediction.note, /not a confirmed radio reception/);
+// NOAA switched this one off in August 2025: nobody should go out listening for it.
+assert.match(feed.passes.find((pass) => pass.catalogId === "33591")?.kind || "silent since 2025", /silent since 2025/);
+
+const backup = await buildSkyPassFeed({ fetchImpl: answer(refused, fromCelestrak), now: at });
+assert.match(backup.prediction.model, /kept by CelesTrak$/);
+assert.equal(backup.status, "predicted");
+await assert.rejects(buildSkyPassFeed({ fetchImpl: answer(refused, refused), now: at }), /SatNOGS: answered 403; CelesTrak: answered 403/);
+await assert.rejects(buildSkyPassFeed({ fetchImpl: answer(fromSatnogs, refused), now: new Date("2026-09-03T12:00:00.000Z") }), /days ago/, "old elements are not good enough");
 
 console.log("The Sky Is Local verification passed: deterministic orbital model, truthful rehearsal boundary, four contribution tempos, discovery doorways, live API contract, machine score, accessibility, and printable picnic score.");

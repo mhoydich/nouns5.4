@@ -17,7 +17,8 @@ export const SKY_OBSERVER = Object.freeze({
 
 export const SKY_SATELLITES = Object.freeze([
   { catalogId: "25544", label: "ISS (ZARYA)", kind: "crew + amateur radio" },
-  { catalogId: "33591", label: "NOAA 19", kind: "weather satellite" },
+  // Switched off by NOAA on August 13, 2025, transmitters included. It still goes over.
+  { catalogId: "33591", label: "NOAA 19", kind: "old weather satellite, silent since 2025" },
   { catalogId: "27607", label: "SO-50", kind: "amateur radio satellite" },
 ]);
 
@@ -26,6 +27,8 @@ const MIN_ELEVATION_DEGREES = 10;
 const SEARCH_HOURS = 48;
 const STEP_SECONDS = 30;
 const SOURCE_TIMEOUT_MILLISECONDS = 6500;
+// A satellite drifts away from an old prediction. Past two weeks a pass time isn't worth printing.
+const OLDEST_ELEMENTS_DAYS = 14;
 
 function compassPoint(azimuthDegrees) {
   const points = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
@@ -43,6 +46,12 @@ export function parseTle(text, fallbackName = "Satellite") {
   if (!line1 || !line2?.startsWith("2 ")) throw new Error("CelesTrak returned an invalid TLE.");
   const name = firstLineIndex > 0 ? lines[firstLineIndex - 1] : fallbackName;
   return { name, line1, line2 };
+}
+
+/** The moment the elements describe: two digits of the year, then the day of the year. */
+export function elementsDate({ line1 }) {
+  const year = Number(line1.slice(18, 20));
+  return new Date(Date.UTC(year < 57 ? 2000 + year : 1900 + year, 0, 1) + (Number(line1.slice(20, 32)) - 1) * 86400000);
 }
 
 function elevationAt(satrec, observerGd, date) {
@@ -120,20 +129,53 @@ export function celestrakUrl(catalogId) {
   return url.toString();
 }
 
-export async function buildSkyPassFeed({ fetchImpl = fetch, now = new Date() } = {}) {
-  const results = await Promise.allSettled(
-    SKY_SATELLITES.map(async (satellite) => {
-      const sourceUrl = celestrakUrl(satellite.catalogId);
+/**
+ * Two places keep the same elements. SatNOGS, a volunteer network of ground stations, answers our server. CelesTrak
+ * refuses shared addresses like Cloudflare's more often than not, so it is asked only when SatNOGS can't help.
+ */
+export const SKY_SOURCES = Object.freeze([
+  {
+    name: "SatNOGS",
+    url: (catalogId) => `https://db.satnogs.org/api/tle/?norad_cat_id=${catalogId}&format=json`,
+    async read(response, label) {
+      const [found] = await response.json();
+      if (!found) throw new Error("has nothing for it");
+      return parseTle(`${label}\n${found.tle1}\n${found.tle2}`, label);
+    },
+  },
+  { name: "CelesTrak", url: celestrakUrl, read: async (response, label) => parseTle(await response.text(), label) },
+]);
+
+async function elementsFor(satellite, fetchImpl, now) {
+  const problems = [];
+  for (const source of SKY_SOURCES) {
+    const sourceUrl = source.url(satellite.catalogId);
+    try {
       const response = await fetchImpl(sourceUrl, {
-        headers: { Accept: "text/plain" },
+        headers: { Accept: "application/json, text/plain" },
         signal: typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function"
           ? AbortSignal.timeout(SOURCE_TIMEOUT_MILLISECONDS)
           : undefined,
       });
-      if (!response.ok) throw new Error(`CelesTrak ${satellite.catalogId} returned ${response.status}.`);
-      const tle = parseTle(await response.text(), satellite.label);
+      if (!response.ok) throw new Error(`answered ${response.status}`);
+      const tle = await source.read(response, satellite.label);
+      const days = (now - elementsDate(tle)) / 86400000;
+      if (!(Math.abs(days) <= OLDEST_ELEMENTS_DAYS)) throw new Error(`has elements from ${Math.round(days)} days ago`);
+      return { source, sourceUrl, tle };
+    } catch (error) {
+      problems.push(`${source.name}: ${error instanceof Error ? error.message : "no answer"}`);
+    }
+  }
+  throw new Error(`${satellite.label}: ${problems.join("; ")}`);
+}
+
+export async function buildSkyPassFeed({ fetchImpl = fetch, now = new Date() } = {}) {
+  const results = await Promise.allSettled(
+    SKY_SATELLITES.map(async (satellite) => {
+      const { source, sourceUrl, tle } = await elementsFor(satellite, fetchImpl, now);
       return {
         satellite,
+        source,
         sourceUrl,
         tle,
         passes: predictPasses({ tle, satellite, now }),
@@ -159,7 +201,7 @@ export async function buildSkyPassFeed({ fetchImpl = fetch, now = new Date() } =
     generatedAt: now.toISOString(),
     observer: SKY_OBSERVER,
     prediction: {
-      model: "SGP4 from current CelesTrak GP/TLE elements",
+      model: `SGP4 from current orbital elements kept by ${[...new Set(successful.map((result) => result.source.name))].join(" and ")}`,
       thresholdDegrees: MIN_ELEVATION_DEGREES,
       searchHours: SEARCH_HOURS,
       note: "A geometric pass prediction is not a confirmed radio reception or an optical visibility forecast.",
@@ -168,6 +210,8 @@ export async function buildSkyPassFeed({ fetchImpl = fetch, now = new Date() } =
     sources: successful.map((result) => ({
       catalogId: result.satellite.catalogId,
       satellite: result.satellite.label,
+      keptBy: result.source.name,
+      elementsFrom: elementsDate(result.tle).toISOString(),
       url: result.sourceUrl,
     })),
     errors,
