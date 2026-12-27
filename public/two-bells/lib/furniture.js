@@ -329,7 +329,7 @@ function mountOriginalBlockchain() {
       ? unusual(q.d1, days) : null;
 
     if (coinToday) {
-      text(coinToday, finite(q.d1) ? `${move(q.d1)} today` : "Move unavailable");
+      text(coinToday, finite(q.d1) ? `${move(q.d1)} in 24 hours` : "Move unavailable");
       coinToday.classList.toggle("is-late", q.state === "late");
     }
     if (verdict) {
@@ -424,7 +424,7 @@ function factValue(key, value) {
   return "Unavailable";
 }
 
-const recorder = strike => strike.by === "collector" ? "The half-hour job"
+const recorder = strike => strike.by === "collector" ? "Our half-hourly check"
   : strike.by === "this browser" ? "This browser" : "Recorder unavailable";
 
 function evidenceFacts(strike) {
@@ -841,7 +841,7 @@ export function mount({
       [el("dt", { "data-board": w.board }, w.title), el("dd", {}, w.rule)]));
     panels.book.show("The watch book",
       el("p", {}, "One continuing event earns one strike."),
-      el("p", { class: "tb-meta" }, "The hour strips show what this browser watched. The half-hour job keeps its own record. A gap marks time without evidence."),
+      el("p", { class: "tb-meta" }, "The hour strips show what this browser watched. A check every 30 minutes keeps its own record. A gap marks time without evidence."),
       ...chapters, el("h3", {}, "The tests"), rules, button("How the bells work", methods));
     if (strike) document.querySelector("dialog[open] [data-tb-book-focus]")?.focus();
   }
@@ -851,15 +851,17 @@ export function mount({
       el("thead", {}, el("tr", {}, ["Ratio", "Extra Hz", "Loudness", "Length share"].map(label => el("th", { scope: "col" }, label)))),
       el("tbody", {}, SCORE.map(row => el("tr", {}, row.map(value => el("td", {}, value))))));
     panels.methods.show("How the bells work",
-      el("p", {}, "Both bells use eleven sine waves. Every wave starts together and fades exponentially to 1/1,024 of its starting loudness over its share of four seconds."),
-      el("p", {}, `${REFERENCE.blockchain} Hz for Blockchain. ${REFERENCE.intelligence} Hz for Intelligence. Multiply the reference by the ratio and add the extra hertz.`),
-      el("p", {}, "After the bell Jean-Claude Risset made at Bell Labs in 1969, for ",
-        external("https://archive.org/details/an-introductory-catalogue-of-computer-synthesized-sounds", "his catalogue of computer sounds"),
-        ". The numbers are the ones reprinted in Dodge and Jerse's Computer Music."),
-      score,
-      el("div", { class: "tb-actions" }, ...BOARDS.map(name =>
-        el("div", { "data-board": name }, el("p", {}, NAME[name]), hear(name)))),
-      el("p", {}, "A straight line shows time the watch had evidence. A gap shows time it couldn't see. A strike prints the shape of its bell's fade."));
+      el("p", {}, "One bell is for blockchains. One is for intelligence. Each rings when one of these things happens, and at no other time."),
+      ...BOARDS.map(name => el("section", { "data-board": name, class: "tb-rules" }, el("h3", {}, NAME[name]),
+        el("ul", {}, ...Object.values(WATCHES).filter(w => w.board === name).map(w => el("li", {}, w.rule))), hear(name))),
+      el("p", {}, "Something that keeps going on rings once. This page catches what happens while it's open, and a check every 30 minutes covers the rest of the day."),
+      el("p", {}, "Under each bell, a straight line is time it could see. A gap is time it couldn't."),
+      el("details", {}, el("summary", {}, "Where the sound comes from"),
+        el("p", {}, "It's the bell Jean-Claude Risset made out of plain tones at Bell Labs in 1969, for ",
+          external("https://archive.org/details/an-introductory-catalogue-of-computer-synthesized-sounds", "his catalogue of computer sounds"),
+          ". The numbers are the ones reprinted in Dodge and Jerse's Computer Music."),
+        el("p", {}, `Eleven sine waves start together. Each fades to 1/1,024 of its starting loudness over its share of four seconds. For each one, take ${REFERENCE.blockchain}\u00a0Hz for Blockchain or ${REFERENCE.intelligence}\u00a0Hz for Intelligence, multiply by the ratio and add the extra hertz.`),
+        score));
   }
 
   const routes = {
@@ -888,7 +890,7 @@ export function mount({
       tapeControl, button("Lobby mode", () => { panels.more.close(); setLobby(true); }));
     const shortcuts = el("dl", { class: "tb-facts" },
       Object.entries({
-        XTZ: "Tezos", SEND: "Sending costs", PEG: "Dollar coins", SHELF: "The shelf",
+        XTZ: "Tezos", SEND: "Sending costs", PEG: "Dollar coins", SHELF: "Cost and scores",
         LIGHTS: "Service lights", WIRE: "The wire", BELL: "The watch book", LOBBY: "Lobby mode"
       }).flatMap(([key, label]) => [el("dt", {}, el("kbd", {}, key)), el("dd", {}, label)]));
     panels.more.show("Desk commands", actions, el("p", {}, "Type a short code and press Enter. Press Escape to return."), shortcuts);
@@ -1010,7 +1012,7 @@ export function mount({
       quietRecord = latest;
       const subject = measured(latest.subject) ? latest.subject : NAME[latest.board] || "Bell";
       copy = `Rang ${timeLabel(latest.t).replace(/ PT$/, "")} · ${subject}`;
-    } else if (since != null) copy = `No bells since ${timeLabel(since).replace(/ PT$/, "")}`;
+    } else if (since != null) copy = `Watching since ${timeLabel(since).replace(/ PT$/, "")}`;
     else if (observations.some(({ bell }) => bell.missing?.length && bell.text !== "Taking a first look.")) copy = "Watch incomplete";
 
     text(quietText, copy);

@@ -274,7 +274,7 @@ function bellLine(board, bell) {
       const quote = coin && coinQuote(coin.id);
       if (!finite(quote?.d1)) return `${name}'s 24-hour move is unavailable. ${quote?.trouble || ""}`.trim();
       const change = quote.d1 === 0 ? "unchanged" : `${quote.d1 < 0 ? "down" : "up"} ${move(Math.abs(quote.d1)).slice(1)}`;
-      return `${name} ${change} today. Bell at ${limit}%.`;
+      return `${name} ${change} in 24 hours. Bell at ${limit}%.`;
     }
     return nearest.replace(/The bell rings (at|past) /, "Bell at ");
   }
