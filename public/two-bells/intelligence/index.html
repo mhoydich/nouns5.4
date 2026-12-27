@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F4F5F1">
+  <meta name="description" content="What a dollar reads from every AI model, scores against price, what's working right now, new models and new papers. The bell rings only when something's unusual.">
+  <title>Intelligence · Two Bells</title>
+  <link rel="canonical" href="https://www.industrynext.xyz/two-bells/intelligence/">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icon-180.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Industry Next">
+  <meta property="og:url" content="https://www.industrynext.xyz/two-bells/intelligence/">
+  <meta property="og:title" content="Intelligence, on Two Bells">
+  <meta property="og:description" content="What a dollar reads from every AI model, scores against price, what's working right now, new models and new papers. The bell rings only when something's unusual.">
+  <meta property="og:image" content="https://www.industrynext.xyz/two-bells/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Two engraved counter bells on a desk, with two Nouns between them. One rings for blockchains, one for intelligence, only when something's unusual.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../two-bells.css">
+  <link rel="stylesheet" href="../boards.css">
+  <link rel="stylesheet" href="../mind.css">
+  <script type="module" src="../lib/mind-page.js"></script>
+</head>
+<body class="tb-shell boards" data-board="intelligence">
+  <a class="tb-skip" href="#main">Skip to the board</a>
+  <header id="masthead"></header>
+  <nav id="tape" aria-label="Live prices"></nav>
+
+  <header class="board-header">
+    <div class="board-heading">
+      <h1>Intelligence</h1>
+      <button id="board-bell" class="board-bell" type="button" aria-haspopup="dialog">
+        <img src="../art/bell-high.webp" width="52" height="48" alt="">
+        <span id="bell-nearest">Taking a first look.</span>
+      </button>
+    </div>
+    <nav class="board-index" aria-label="On this board">
+      <a href="#reading-room">Dollar</a>
+      <a href="#shelf">Compare</a>
+      <a href="#lights">Services</a>
+      <a href="#models">Models</a>
+    </nav>
+  </header>
+
+  <main id="main" class="board-layout" tabindex="-1">
+    <div id="board-first" class="board-column">
+      <section id="reading-room" class="board-instrument" aria-labelledby="reading-title">
+        <h2 id="reading-title">What $1 reads</h2>
+        <figure class="mind-library">
+          <canvas id="library-chart" class="board-chart mind-bookcases" aria-hidden="true"></canvas>
+          <figcaption class="board-book-pair mind-book-captions">
+            <div>
+              <strong id="book-left-figure" class="tb-principal board-unavailable">…</strong>
+              <span id="book-left-unit" class="mind-book-unit tb-meta">…</span>
+              <select id="book-left-picker" class="tb-control" aria-label="Choose the left model in the dollar library" disabled>
+                <option value="">…</option>
+              </select>
+              <p id="book-left-note" class="mind-book-note"></p>
+            </div>
+            <div>
+              <strong id="book-right-figure" class="tb-principal board-unavailable">…</strong>
+              <span id="book-right-unit" class="mind-book-unit tb-meta">…</span>
+              <select id="book-right-picker" class="tb-control" aria-label="Choose the right model in the dollar library" disabled>
+                <option value="">…</option>
+              </select>
+              <p id="book-right-note" class="mind-book-note"></p>
+            </div>
+          </figcaption>
+        </figure>
+        <p class="tb-meta">Reading only. About 80,000 English words to a novel.</p>
+        <div data-source id="reading-source"><p class="tb-source">…</p></div>
+      </section>
+
+      <section id="shelf" class="board-instrument" aria-labelledby="shelf-title">
+        <h2 id="shelf-title">The shelf</h2>
+        <div class="mind-workload tb-control" role="group" aria-label="Monthly workload">
+          <span>I read <input id="read-tokens" type="text" inputmode="numeric" autocomplete="off" value="1,000,000" aria-label="Tokens read a month"></span>
+          <span>tokens and write <input id="write-tokens" type="text" inputmode="numeric" autocomplete="off" value="100,000" aria-label="Tokens written a month"></span>
+          <span>a month.</span>
+        </div>
+        <canvas id="shelf-chart" class="board-chart board-shelf mind-shelf-chart" tabindex="0" role="slider"
+          aria-label="Models by monthly cost and intelligence score" aria-describedby="shelf-readout shelf-key"
+          aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-disabled="true"></canvas>
+        <div class="board-book-pair mind-pair tb-control" role="group" aria-label="Models in the monthly comparison">
+          <select id="shelf-left-picker" aria-label="Choose the left model for the monthly comparison" disabled>
+            <option value="">…</option>
+          </select>
+          <select id="shelf-right-picker" aria-label="Choose the right model for the monthly comparison" disabled>
+            <option value="">…</option>
+          </select>
+        </div>
+        <p id="bill-sentence">…</p>
+        <p id="shelf-readout" class="board-chart-readout">…</p>
+        <p class="mind-shelf-note">Nothing else scores higher for less.</p>
+        <p id="shelf-key" class="board-legend tb-meta">
+          <span><i class="board-dot open" aria-hidden="true"></i> Open circles mark models anybody can download.</span>
+          <span>Tap a dot for details. Use arrow keys to inspect and Enter to open.</span>
+        </p>
+        <p id="model-link-note" class="tb-meta" hidden></p>
+        <p id="shelf-freshness" class="tb-meta" hidden></p>
+        <div data-source id="shelf-source"><p class="tb-source">…</p></div>
+      </section>
+
+      <section id="lights" class="board-instrument" aria-labelledby="lights-title">
+        <h2 id="lights-title">What's working?</h2>
+        <p id="light-summary">…</p>
+        <ul id="light-rows" class="board-list" aria-label="Service status and 30-day incident records">
+          <li>…</li>
+        </ul>
+        <p class="tb-meta">Some companies report small things and some don't, so a long strip can be a sign of honesty.</p>
+        <div data-source id="light-source"><p class="tb-source">…</p></div>
+      </section>
+
+      <section id="arrivals" class="board-instrument" aria-labelledby="arrivals-title">
+        <h2 id="arrivals-title">New on the shelf</h2>
+        <p class="tb-meta">Dollars to read, then write, a million tokens.</p>
+        <ol id="arrival-rows" class="board-list"><li>…</li></ol>
+        <div data-source id="arrival-source"><p class="tb-source">…</p></div>
+      </section>
+
+      <section id="changes" class="board-instrument" aria-labelledby="changes-title">
+        <h2 id="changes-title">What changed</h2>
+        <ul id="change-rows" class="board-list"><li>…</li></ul>
+        <div data-source id="change-source"><p class="tb-source">…</p></div>
+      </section>
+
+      <section id="models" class="board-instrument" aria-labelledby="models-title">
+        <h2 id="models-title">All models</h2>
+        <label for="model-search" class="board-search tb-meta tb-control">Find a model
+          <input id="model-search" type="search" placeholder="Name or maker" autocomplete="off">
+        </label>
+        <p class="tb-meta">Rates in dollars per million tokens.</p>
+        <div id="model-table"></div>
+        <button id="models-more" class="board-link-button tb-control" type="button" aria-controls="model-table-rows" aria-expanded="false">More</button>
+        <div data-source id="model-source"><p class="tb-source">…</p></div>
+      </section>
+
+      <section id="wire" class="board-instrument" aria-labelledby="wire-title">
+        <h2 id="wire-title">The wire</h2>
+        <div class="board-toolbar mind-wire-tabs tb-control" role="group" aria-label="Wire view">
+          <button id="wire-news" type="button" aria-pressed="true">Latest</button>
+          <button id="wire-papers" type="button" aria-pressed="false">Papers by votes</button>
+        </div>
+        <ol id="wire-rows" class="board-list board-wire"><li>…</li></ol>
+        <button id="wire-wall-more" class="board-link-button tb-control" type="button" aria-controls="wire-rows" aria-expanded="false">More</button>
+        <div data-source id="wire-source"><p class="tb-source">…</p></div>
+      </section>
+
+      <section id="watch-book" class="board-instrument" aria-labelledby="book-title">
+        <h2 id="book-title">The watch book</h2>
+        <p id="watch-context" class="tb-meta" hidden></p>
+        <button class="board-link-button" id="open-board-book" type="button" aria-haspopup="dialog">Open the intelligence watch book</button>
+        <button class="board-link-button" id="board-methods" type="button" aria-haspopup="dialog">How the bells work</button>
+      </section>
+    </div>
+    <div id="board-second" class="board-column"></div>
+    <div id="board-third" class="board-column"></div>
+  </main>
+
+  <div id="hour-strips" hidden></div>
+  <nav id="commands" aria-label="Desk commands"></nav>
+  <section id="board-bulletin" class="tb-bulletin-panel board-bulletin" aria-label="Desk bulletin" hidden></section>
+</body>
+</html>

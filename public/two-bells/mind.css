@@ -1,0 +1,239 @@
+.boards[data-board="intelligence"] .mind-library {
+  max-inline-size: 343px;
+  margin-inline: auto;
+}
+
+.boards .mind-bookcases {
+  --chart-height: 307px;
+}
+
+.boards .mind-book-captions {
+  column-gap: 13px;
+}
+
+.boards .mind-book-captions > * + * {
+  border-inline-start: 0;
+  padding-inline-start: 0;
+}
+
+.boards .mind-book-captions .tb-principal {
+  min-block-size: 40px;
+  color: var(--accent);
+  font: 500 34px/40px var(--mono);
+}
+
+.boards .mind-book-captions .board-unavailable {
+  color: var(--muted);
+  font: 600 15px/40px var(--sans);
+}
+
+.mind-book-unit {
+  display: block;
+  min-block-size: 18px;
+}
+
+.mind-book-note {
+  min-block-size: 18px;
+  color: var(--muted);
+  font: 12px/17px var(--sans);
+}
+
+.mind-book-note:empty {
+  min-block-size: 0;
+}
+
+.boards :is(.mind-book-captions, .mind-pair) select {
+  display: block;
+  min-inline-size: 0;
+  min-block-size: var(--board-choice);
+  padding-inline: 4px 2px;
+  border: 0;
+  border-block-end: 1px solid var(--muted);
+  color: var(--accent);
+  font: 16px/21px var(--sans);
+}
+
+.boards :is(.mind-book-captions, .mind-pair) > * { overflow-x: clip; }   /* Safari lets a long model name spill out of its picker */
+
+.boards .mind-workload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.mind-workload > span {
+  white-space: nowrap;
+}
+
+.boards .mind-workload input {
+  inline-size: 12ch;
+  min-block-size: var(--board-choice);
+  padding-inline: 5px;
+  font: 16px/21px var(--mono);
+  text-align: end;
+}
+
+.boards .mind-workload input[aria-invalid="true"] {
+  border-color: var(--accent);
+  outline: 1px solid var(--accent);
+}
+
+.boards .mind-shelf-chart {
+  --chart-height: 260px;
+}
+
+.boards .mind-pair {
+  gap: 8px;
+}
+
+.boards .mind-pair > * + * {
+  border: 0;
+  padding: 0;
+}
+
+#bill-sentence {
+  min-block-size: 66px;
+  color: var(--accent);
+  font: 600 18px/22px var(--sans);
+}
+
+.boards #shelf-readout {
+  min-block-size: 38px;
+}
+
+.mind-shelf-note {
+  min-block-size: 21px;
+}
+
+.boards #light-rows .mind-light-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(36px, 1.7fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.mind-light-row > :is(strong, .board-light-state),
+.mind-arrival > * {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.boards .mind-light-row .board-light-state {
+  color: var(--ink);
+  font: 13px/19px var(--mono);
+  text-align: end;
+}
+
+.boards .mind-light-row.is-late .board-light-state {
+  color: var(--muted);
+}
+
+.boards .mind-light-state-missing::before {
+  border-color: var(--muted);
+}
+
+#light-summary {
+  min-block-size: 42px;
+}
+
+.boards .mind-arrival {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  align-content: center;
+  gap: 0 10px;
+  min-block-size: var(--board-reading);
+  padding-block: 3px;
+}
+
+.mind-arrival > :nth-child(even) { text-align: end; }
+
+.boards :is(#arrival-rows, #change-rows) > li {
+  min-block-size: var(--board-reading);
+}
+
+.boards #change-rows > li {
+  display: grid;
+  align-content: center;
+  padding-block: 3px;
+}
+
+.boards .mind-wire-tabs {
+  justify-content: flex-start;
+  gap: 0 16px;
+}
+
+.boards .mind-wire-tabs button {
+  min-block-size: var(--board-choice);
+  padding-inline: 0;
+  border: 0;
+  color: var(--accent);
+  font: 13px/18px var(--sans);
+}
+
+.boards .mind-wire-tabs [aria-pressed="true"] {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+
+#wire-wall-more {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  #models:not(.mind-expanded) #model-table-rows > tr:nth-child(n + 21),
+  #models:not(:has(#model-table-rows > tr:nth-child(21))) #models-more:not(:focus) {
+    display: none;
+  }
+}
+
+@media (max-width: 350px) {
+  .mind-workload > span {
+    font-size: 14px;
+  }
+
+}
+
+@media (min-width: 768px) {
+  .boards .mind-shelf-chart {
+    --chart-height: 330px;
+  }
+
+  #bill-sentence {
+    min-block-size: 48px;
+    font-size: 19px;
+    line-height: 24px;
+  }
+
+  #models:not(.mind-expanded) #model-table-rows > tr:nth-child(n + 61),
+  #models:not(:has(#model-table-rows > tr:nth-child(61))) #models-more:not(:focus) {
+    display: none;
+  }
+}
+
+@media (min-width: 1201px) {
+  .boards[data-board="intelligence"] .board-layout {
+    grid-template-columns: minmax(0, 432fr) minmax(0, 552fr) minmax(0, 376fr);
+  }
+
+  .boards .mind-model-table {
+    max-inline-size: 416px;
+  }
+
+  .boards .mind-shelf-chart {
+    --chart-height: 330px;
+  }
+
+  #wire:not(.mind-expanded) #wire-rows > li:nth-child(n + 9) {
+    display: none;
+  }
+
+  #wire:has(#wire-rows > li:nth-child(9)) #wire-wall-more,
+  #wire-wall-more:focus {
+    display: inline-block;
+  }
+}
