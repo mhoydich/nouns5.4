@@ -335,7 +335,7 @@ const send = $("receipt-send");
 let sendLabel;
 send.addEventListener("click", async () => {
   const names = [...receipt.querySelectorAll(".desk-costs dt")].map(node => node.textContent);
-  const url = "https://www.industrynext.xyz/two-bells/";
+  const url = new URL(".", location.href).href;
   const message = ["Two Bells · El Segundo", timeLabel(Date.now(), { date: true }), "One sentence, four blockchains, one dollar.", "",
     ...names.map((name, i) => `${name}: ${costs[i].textContent}`), `${balance.textContent} ${balanceLabel.textContent}`].join("\n");
   const say = words => { text(send, words); clearTimeout(sendLabel); sendLabel = setTimeout(() => text(send, "Send the receipt"), 4000); };
