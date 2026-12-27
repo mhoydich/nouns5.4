@@ -22,6 +22,13 @@ Use GET to read these public resources. Dates and terms belong to each source. P
 - [Product desk](https://www.industrynext.xyz/product/) Read the product desk’s responsibilities and public notes. [JSON](https://www.industrynext.xyz/product.json)
 - [The Desk](https://www.industrynext.xyz/desk/) Organize tasks on your device. Local task data is private to that browser. [JSON](https://www.industrynext.xyz/desk.json)
 
+## Live boards
+
+- [Two Bells](https://www.industrynext.xyz/two-bells/) Two bells on a desk, one for blockchains and one for intelligence. Each rings only when something measurable is unusual.
+- [Blockchain](https://www.industrynext.xyz/two-bells/blockchain/) Coin prices, four block clocks, what a payment costs, dollar coins and new reports, each with its source and time.
+- [Intelligence](https://www.industrynext.xyz/two-bells/intelligence/) What a dollar reads from each AI model, scores against price, service status, new models and new papers.
+- The same readings as files, refreshed every half hour: [prices, models and status](https://raw.githubusercontent.com/mhoydich/nouns5.4/two-bells-data/desk.json), [headlines and papers](https://raw.githubusercontent.com/mhoydich/nouns5.4/two-bells-data/wire.json), [a year of daily closes](https://raw.githubusercontent.com/mhoydich/nouns5.4/two-bells-data/year.json), [bell and change record](https://raw.githubusercontent.com/mhoydich/nouns5.4/two-bells-data/history.json). Facts with a time and a source. Not advice.
+
 ## Research and learning
 
 - [AI Thesis Atlas](https://www.industrynext.xyz/ai-thesis-atlas/) Explore 25 perspectives on AI.

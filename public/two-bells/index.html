@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F4F5F1">
+  <meta name="description" content="One bell for blockchains, one for intelligence. Prices, reports and new models with the time and source on each. They ring only when something's unusual.">
+  <title>Two Bells · Industry Next</title>
+  <link rel="canonical" href="https://www.industrynext.xyz/two-bells/">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Industry Next">
+  <meta property="og:url" content="https://www.industrynext.xyz/two-bells/">
+  <meta property="og:title" content="Two Bells">
+  <meta property="og:description" content="One bell for blockchains, one for intelligence. Prices, reports and new models with the time and source on each. They ring only when something's unusual.">
+  <meta property="og:image" content="https://www.industrynext.xyz/two-bells/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Two engraved counter bells on a desk, with two Nouns between them. One rings for blockchains, one for intelligence, only when something's unusual.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="two-bells.css">
+  <script defer src="vendor/office-traits.js"></script>
+  <script defer src="vendor/office-noun.js"></script>
+  <script type="module" src="lib/desk-page.js"></script>
+</head>
+<body class="tb-shell" data-board="desk">
+  <a class="tb-skip" href="#main">Skip to the desk</a>
+  <header id="masthead" class="tb-masthead"></header>
+  <nav id="tape" class="tb-tape" aria-label="Live prices"></nav>
+
+  <main id="main" class="desk-main" tabindex="-1">
+    <div class="desk-lead">
+      <h1>Two Bells</h1>
+      <p><button class="desk-headline" id="headline" type="button" aria-haspopup="dialog">Taking a first look.</button></p>
+    </div>
+
+    <div class="desk-centre">
+      <figure id="desk-art" class="desk-stage">
+        <img class="desk-plate" src="art/desk.webp" width="1240" height="468"
+          alt="Two engraved nickel counter bells on a walnut desk">
+        <img class="desk-lamp" src="art/desk-lamp.webp" width="1240" height="468" alt="">
+        <span class="desk-noun" data-speaker="Calendar" role="img" aria-label="Calendar"></span>
+        <span class="desk-noun" data-speaker="Calculator" role="img" aria-label="Calculator"></span>
+        <span class="desk-mic" aria-hidden="true"></span>
+        <button type="button" data-bell="blockchain" aria-label="Open Blockchain bell evidence" aria-haspopup="dialog"></button>
+        <button type="button" data-bell="intelligence" aria-label="Open Intelligence bell evidence" aria-haspopup="dialog"></button>
+      </figure>
+
+      <div id="hour-strips" class="tb-hours" role="group" aria-label="The last hour"></div>
+
+      <div class="desk-bulletin tb-control">
+        <div class="desk-bulletin-controls">
+          <button id="bulletin" type="button" aria-controls="bulletin-panel" aria-expanded="false">Read me the news · 45 sec</button>
+          <button id="sound" type="button" aria-pressed="false">Sound off</button>
+        </div>
+        <section id="bulletin-panel" class="tb-bulletin-panel" aria-label="Desk bulletin" hidden></section>
+      </div>
+
+      <nav class="desk-entrances" aria-label="The boards">
+        <a id="blockchain-entrance" href="blockchain/" data-board="blockchain">
+          <strong>Blockchain</strong>
+          <span data-field="figure">…</span>
+        </a>
+        <a id="intelligence-entrance" href="intelligence/" data-board="intelligence">
+          <strong>Intelligence</strong>
+          <span data-field="figure">
+            <span data-field="name">…</span>
+            <span data-field="rate"></span>
+          </span>
+        </a>
+      </nav>
+
+      <article id="desk-receipt" class="desk-receipt" aria-labelledby="receipt-title">
+        <header>
+          <p class="desk-meta">Sunday morning in El Segundo</p>
+          <h2 id="receipt-title">Write one sentence. Publish it on four chains.</h2>
+        </header>
+        <div class="desk-total">
+          <p><strong><span id="receipt-balance" class="desk-principal is-missing">…</span> <span id="receipt-balance-label"></span></strong></p>
+          <p id="receipt-exact" class="desk-meta">The balance needs all five charges.</p>
+        </div>
+        <dl class="desk-costs">
+          <div class="desk-row"><dt>Writing one sentence</dt><dd class="desk-value">…</dd></div>
+          <div class="desk-row"><dt>Publishing on Bitcoin</dt><dd class="desk-value">…</dd></div>
+          <div class="desk-row"><dt>Ethereum</dt><dd class="desk-value">…</dd></div>
+          <div class="desk-row"><dt>Tezos</dt><dd class="desk-value">…</dd></div>
+          <div class="desk-row"><dt>Solana</dt><dd class="desk-value">…</dd></div>
+        </dl>
+        <p id="receipt-posting" class="desk-receipt-verdict">…</p>
+        <p id="receipt-verdict" class="desk-meta">The estimate needs a writing price and four posting fees.</p>
+        <details class="desk-specimen">
+          <summary>Open the receipt</summary>
+          <blockquote id="receipt-sentence">…</blockquote>
+          <label for="receipt-writer">Writer</label>
+          <select id="receipt-writer"><option value="">Desk selection</option></select>
+          <p id="receipt-token-count" class="desk-meta">…</p>
+          <ul id="receipt-methods"></ul>
+          <div id="receipt-fees"></div>
+          <div id="receipt-writer-source"></div>
+          <p id="receipt-estimate" class="desk-meta">…</p>
+        </details>
+      </article>
+    </div>
+
+    <div id="mobile-wire" class="desk-mobile-wire"></div>
+    <div class="desk-boards">
+      <div id="blockchain-mini" class="desk-mini" data-board="blockchain" role="region" aria-label="Blockchain at the desk" tabindex="0"></div>
+      <div id="intelligence-mini" class="desk-mini" data-board="intelligence" role="region" aria-label="Intelligence at the desk" tabindex="0"></div>
+    </div>
+
+    <footer class="desk-notes">
+      <div class="tb-control">
+        <button id="watch-book" type="button" aria-haspopup="dialog">The watch book</button>
+        <button id="bell-methods" type="button" aria-haspopup="dialog">How the bells work</button>
+      </div>
+      <p class="desk-meta">Industry Next · El Segundo · Office Nouns</p>
+    </footer>
+  </main>
+
+  <nav id="commands" class="tb-command" aria-label="Desk commands"></nav>
+</body>
+</html>

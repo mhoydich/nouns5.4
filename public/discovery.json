@@ -73,6 +73,28 @@
       ]
     },
     {
+      "name": "Live boards",
+      "links": [
+        {
+          "title": "Two Bells",
+          "url": "https://www.industrynext.xyz/two-bells/",
+          "description": "Two bells on a desk, one for blockchains and one for intelligence. Each rings only when something measurable is unusual."
+        },
+        {
+          "title": "Blockchain",
+          "url": "https://www.industrynext.xyz/two-bells/blockchain/",
+          "description": "Coin prices, four block clocks, what a payment costs, dollar coins and new reports, each with its source and time.",
+          "json": "https://raw.githubusercontent.com/mhoydich/nouns5.4/two-bells-data/desk.json"
+        },
+        {
+          "title": "Intelligence",
+          "url": "https://www.industrynext.xyz/two-bells/intelligence/",
+          "description": "What a dollar reads from each AI model, scores against price, service status, new models and new papers.",
+          "json": "https://raw.githubusercontent.com/mhoydich/nouns5.4/two-bells-data/wire.json"
+        }
+      ]
+    },
+    {
       "name": "Research and learning",
       "links": [
         {
