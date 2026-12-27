@@ -53,6 +53,9 @@ export function cents(usd) {
   return String(+c.toPrecision(2)).replace(/e-(\d+)/, (m, k) => m) + "¢";
 }
 
+// The same, to the hundredth of a cent once it passes a cent. For a receipt somebody will add up: 20.17¢.
+export const exactly = usd => { const c = usd * 100; return isFinite(c) && usd != null && c >= 1 && c < 99.995 ? c.toFixed(2) + "¢" : cents(usd); };
+
 export const arrow = pct => pct == null ? "" : pct > 0 ? "↑" : pct < 0 ? "↓" : "→";
 export const move = (pct, d = 2) => { if (pct == null || !isFinite(pct)) return "–"; const n = Math.abs(pct).toFixed(d); return (+n === 0 ? "" : pct > 0 ? "+" : "−") + n + "%"; };
 
@@ -273,7 +276,7 @@ export const WATCHES = {
   dollar: { board: "blockchain", title: "Dollar", rule: "One of the ten biggest dollar coins sits half a cent or more away from a dollar for five minutes, and two price sources agree.", hold: 5 * MIN, rest: 15 * MIN },
   block: { board: "blockchain", title: "Block", rule: "No new block for 70 minutes on Bitcoin, a minute on Ethereum or Tezos, or 20 seconds on Solana, and a second node says the same.", hold: 0, rest: 0 },
   service: { board: "intelligence", title: "Service", rule: "An AI company's own status page reports a major outage.", hold: 0, rest: 30 * MIN },
-  rate: { board: "intelligence", title: "Model price", rule: "The price of a top-ten model, or one on the edge of the shelf, changes by a tenth or more.", hold: 0, rest: 0 },
+  rate: { board: "intelligence", title: "Model price", rule: "The price of a top-ten model, or of one that nothing beats for less, changes by a tenth or more.", hold: 0, rest: 0 },
   arrival: { board: "intelligence", title: "Arrival", rule: "A new model turns up within five points of the best one, within a week of being listed.", hold: 0, rest: 0 }
 };
 

@@ -205,8 +205,9 @@ function drawShelf(ctx, w, h, points, edge, pair, inspected) {
       previousLabel = xxLabel + width;
     }
   }
-  plotLabel(ctx, paidLogs.length ? "Monthly cost · log scale" : "Monthly cost",
+  plotLabel(ctx, paidLogs.length ? "Monthly cost, each step ten times more" : "Monthly cost",
     left, h - 3, left, right, c.muted);
+  plotLabel(ctx, "Score", 0, 11, 0, left + 30, c.muted);
 
   const positions = points.map(point => ({ ...point, x: x(point.cost), y: y(point.model.score) }));
   const byId = new Map(positions.map(point => [point.model.id, point]));
@@ -326,6 +327,9 @@ function mountComparison(detail) {
         }
         control.disabled = !models.length;
         control.title = current ? `${labelModel(current)} · ${current.maker || "Maker unavailable"}` : "Model unavailable";
+        const face = control.closest(".mind-face");
+        text(face.querySelector(".mind-maker"), current?.maker || "…");
+        text(face.querySelector(".mind-name"), current ? labelModel(current) : "Choose a model");
       }
     });
   }
@@ -401,6 +405,7 @@ function mountComparison(detail) {
       enqueue(paintChart);
     }
     paintReadout();
+    text($("shelf-note"), points.length > 1 ? `Of ${number(points.length)} tested models, nothing beats the ones on the line for less.` : "");
 
     const [a, b] = pair;
     const sentence = work.includes(null) ? "Enter whole, nonnegative token counts in both fields."
@@ -711,6 +716,7 @@ function mountServices(detail) {
         unavailable.length ? `Reports unavailable for ${list(unavailable)}.` : ""
       ].filter(Boolean).join(" ");
     text($("light-summary"), missingCopy(r, summary));
+    text($("light-from"), shortDate.format(now - 30 * DAY));
 
     const key = JSON.stringify([entries.map(({ id, name, state, record }) =>
       [id, name, state, record.log, record.checked, record.total.partial]), unnamed, Math.floor(now / (60 * MIN))]);

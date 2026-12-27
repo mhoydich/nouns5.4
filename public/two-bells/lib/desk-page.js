@@ -1,7 +1,7 @@
 import { desk, soft } from "./data.js";
 import { watch } from "./watch.js";
 import { list as andList,
-  FOUR, HOUR, MIN, SENTENCE, SENTENCE_TOKENS, arrow, cents, dailyMoves,
+  FOUR, HOUR, MIN, SENTENCE, SENTENCE_TOKENS, arrow, exactly, dailyMoves,
   duration, edge, expense, move, novels, number, price, rate, unusual
 } from "./sums.js";
 import * as furniture from "./furniture.js";
@@ -62,7 +62,7 @@ section(chainMini, "Blockchain prices", quoteList, quoteSource);
 section(chainMini, "Block clocks", blockList, blockSource);
 
 const modelList = el("ul", { class: "desk-models" });
-const modelNote = el("p", { class: "desk-meta" }, "Dollars to read, then write, a million tokens. Nothing else tests higher for less.");
+const modelNote = el("p", { class: "desk-meta" }, "Dollars to read, then write, a million tokens.");
 const modelSource = el("div");
 section(intelligenceMini, "Intelligence prices", modelNote, modelList, modelSource);
 const serviceList = el("ul", { class: "desk-services" });
@@ -116,7 +116,7 @@ function renderBlocks() {
     const elapsed = finite(b?.at) ? Math.max(0, (now - b.at) / 1000) : null;
     text(item.blockFigure, finite(b?.height)
       ? `${number(b.height)} · ${elapsed === null ? "Wait unavailable" :
-        elapsed < 60 ? `${number(elapsed)} s` : duration(elapsed * 1000)}`
+        elapsed < 60 ? `${number(Math.floor(elapsed))} s` : duration(Math.floor(elapsed / 60) * MIN)}`
       : "Block unavailable");
     item.blockFigure.classList.toggle("is-late", r?.state === "late");
     const cuts = array(b?.seen).filter(t => t > now - MIN && t <= now);
@@ -138,6 +138,8 @@ function renderModels() {
   const r = reading("models"), models = array(r?.value);
   const featured = opus(models);
   const scored = models.filter(m => m?.short && finite(m.score) && hasRate(m.in) && hasRate(m.out));
+  text(modelNote, scored.length ? `Dollars to read, then write, a million tokens. Of ${number(scored.length)} tested models, nothing beats these for less.`
+    : "Dollars to read, then write, a million tokens.");
   const rows = edge(scored).reverse().slice(0, 7).map(({ m }) => {
     const count = novels(m);
     return el("li", {}, row(m.short, el("span", { class: "desk-value" }, `${rate(m.in)} / ${rate(m.out)}`)),
@@ -146,8 +148,7 @@ function renderModels() {
   modelList.replaceChildren(...(rows.length ? rows : [el("li", {}, missing(r, "Scored models unavailable"))]));
   modelList.classList.toggle("is-late", r?.state === "late");
   intelligence.classList.toggle("is-late", r?.state === "late");
-  field(intelligence, "name", featured ? "Opus 5.6" : "Opus 5.6 unavailable");
-  field(intelligence, "rate", featured ? `${rate(featured.in)} / ${rate(featured.out)}` : "");
+  field(intelligence, "figure", featured ? `${rate(featured.in)} / ${rate(featured.out)}` : "Prices unavailable");
   intelligence.title = [featured?.short || "Opus 5.6 prices unavailable", r?.trouble].filter(Boolean).join(" · ");
   showSource(modelSource, r);
 
@@ -194,7 +195,7 @@ function renderReceipt() {
   const { shown, usable, modelR, feeR, quotes } = estimates();
   const reliable = [usable.write, ...usable.rows.map(r => r.usd)];
   [shown.write, ...shown.rows.map(r => r.usd)].forEach((v, i) => {
-    text(costs[i], finite(v) ? cents(v) : "Unavailable");
+    text(costs[i], finite(v) ? exactly(v) : "Unavailable");
     costs[i].classList.toggle("is-late", finite(v) && !finite(reliable[i]));
   });
 
@@ -202,7 +203,7 @@ function renderReceipt() {
   const amount = Math.abs(usable.change) * 100;
   text(balance, !complete ? "Balance unavailable" : usable.owing
     ? (amount >= 100 ? `$${number(amount / 100, 2)}` : charge(amount / 100))
-    : `${number(Math.floor(amount + 1e-10))}¢`);
+    : `${number(Math.round(amount))}¢`);
   text(balanceLabel, !complete ? "" : usable.owing ? "still owed after $1" : "left from $1");
   balance.classList.toggle("is-missing", !complete);
   const trouble = [...new Set([modelR?.trouble, feeR?.trouble, ...quotes.map(([, q]) => q.trouble)].filter(Boolean))];
@@ -327,7 +328,25 @@ headline.addEventListener("click", () => {
   else controls.book();
 });
 $("watch-book").addEventListener("click", () => controls.book());
-$("bell-methods").addEventListener("click", controls.methods);
+for (const id of ["bell-methods", "lead-methods"]) $(id).addEventListener("click", controls.methods);
+
+// The receipt, as a message: a dated one that still makes sense when the prices have moved.
+const send = $("receipt-send");
+let sendLabel;
+send.addEventListener("click", async () => {
+  const names = [...receipt.querySelectorAll(".desk-costs dt")].map(node => node.textContent);
+  const url = "https://www.industrynext.xyz/two-bells/";
+  const message = ["Two Bells · El Segundo", timeLabel(Date.now(), { date: true }), "One sentence, four blockchains, one dollar.", "",
+    ...names.map((name, i) => `${name}: ${costs[i].textContent}`), `${balance.textContent} ${balanceLabel.textContent}`].join("\n");
+  const say = words => { text(send, words); clearTimeout(sendLabel); sendLabel = setTimeout(() => text(send, "Send the receipt"), 4000); };
+  try {
+    if (navigator.share) { await navigator.share({ title: "Two Bells", text: message, url }); return; }
+    await navigator.clipboard.writeText(`${message}\n\n${url}`);
+    say("Copied. Paste it anywhere.");
+  } catch (e) {
+    if (e?.name !== "AbortError") say("That didn't work here. Try a screenshot.");
+  }
+});
 writer.addEventListener("change", () => {
   writeSetting("writer", writer.value);
   renderReceipt();

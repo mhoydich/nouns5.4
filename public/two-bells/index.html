@@ -32,7 +32,8 @@
   <main id="main" class="desk-main" tabindex="-1">
     <div class="desk-lead">
       <h1>Two Bells</h1>
-      <p><button class="desk-headline" id="headline" type="button" aria-haspopup="dialog">Taking a first look.</button></p>
+      <p><button class="desk-headline" id="headline" type="button" aria-haspopup="dialog">Taking a first look.</button>
+        <button class="desk-premise" id="lead-methods" type="button" aria-haspopup="dialog">How the bells work</button></p>
     </div>
 
     <div class="desk-centre">
@@ -59,15 +60,14 @@
 
       <nav class="desk-entrances" aria-label="The boards">
         <a id="blockchain-entrance" href="blockchain/" data-board="blockchain">
-          <strong>Blockchain</strong>
+          <strong>Bitcoin</strong>
           <span data-field="figure">…</span>
+          <small>Blockchain board</small><small>Past 24 hours</small>
         </a>
         <a id="intelligence-entrance" href="intelligence/" data-board="intelligence">
-          <strong>Intelligence</strong>
-          <span data-field="figure">
-            <span data-field="name">…</span>
-            <span data-field="rate"></span>
-          </span>
+          <strong>Claude Opus 5.6</strong>
+          <span data-field="figure">…</span>
+          <small>Intelligence board</small><small>To read, then write, a million tokens</small>
         </a>
       </nav>
 
@@ -99,6 +99,7 @@
           <div id="receipt-fees"></div>
           <div id="receipt-writer-source"></div>
           <p id="receipt-estimate" class="desk-meta">…</p>
+          <button id="receipt-send" class="desk-send" type="button">Send the receipt</button>
         </details>
       </article>
     </div>

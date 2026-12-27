@@ -446,6 +446,13 @@ img, svg { display: block; max-inline-size: 100%; }
   text-align: start;
   text-wrap: pretty;
 }
+.desk-lead > p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
+.desk-premise { min-block-size: 24px; padding: 0; border: 0; background: transparent; color: var(--muted); font: 13px/18px var(--sans); text-decoration: underline; text-underline-offset: 3px; }
+.tb-rules { padding-block: 6px 10px; }
+.tb-rules ul { margin: 4px 0 8px; padding-inline-start: 18px; }
+.tb-rules li { margin-block-end: 5px; }
+dialog p a { display: inline; min-block-size: 0; padding: 0; }
+.desk-send { min-block-size: 44px; margin-block-start: 8px; padding-inline: 14px; }
 .desk-stage { position: relative; isolation: isolate; aspect-ratio: 1240 / 468; --noun-size: 64px; }
 .desk-plate, .desk-lamp { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: contain; }
 .desk-lamp { visibility: hidden; }
@@ -502,7 +509,7 @@ img, svg { display: block; max-inline-size: 100%; }
 .desk-entrances { display: grid; }
 .desk-entrances > a {
   display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
   align-items: center;
   gap: 8px;
   min-block-size: 44px;
@@ -511,20 +518,14 @@ img, svg { display: block; max-inline-size: 100%; }
   text-decoration: none;
   white-space: nowrap;
 }
+.desk-entrances > a { gap: 0 8px; padding-block: 5px; }
 .desk-entrances > a strong { font-size: 15px; }
+.desk-entrances > a small { color: var(--muted); font: 12px/16px var(--sans); white-space: normal; }
+.desk-entrances > a small + small { text-align: end; }
 .desk-entrances > a:hover strong { text-decoration: underline; }
 .desk-entrances [data-field="figure"], .desk-value { font: 13px/19px var(--mono); }
 .desk-entrances [data-field="figure"] { min-inline-size: 0; text-align: end; }
-.desk-entrances [data-field="name"] { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }
 .desk-entrances > a [data-field="figure"] { overflow: hidden; text-overflow: ellipsis; }
-.desk-entrances #intelligence-entrance [data-field="figure"] {
-  display: flex;
-  justify-content: flex-end;
-  align-items: baseline;
-  gap: .8ch;
-}
-.desk-entrances [data-field="rate"] { flex: none; }
-.desk-entrances #intelligence-entrance [data-field="rate"]:empty { display: none; }
 
 .desk-mini { display: none; }
 .desk-instrument, .desk-notes { padding-block: 9px; border-block-start: 1px solid var(--rule); }

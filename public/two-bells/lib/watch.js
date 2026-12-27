@@ -62,7 +62,7 @@ async function round() {
     const b = B?.[c.id]; if (!b?.at) continue; chains++; const age = now - b.at, late = CLOCKS[c.id].late, k = "block:" + c.name;
     if (age > late && !mem.memory[k]?.struck && !asking[c.id]) { asking[c.id] = true; const other = await secondOpinion(c.id); setTimeout(() => { asking[c.id] = false; }, 20e3); if (other != null && other > late) look("block", c.name, true, false, () => ring("block", c.name, headline.block(c.name, age), { waited: age, limit: late, height: b.height, from: b.from })); }
     else if (age < late) look("block", c.name, false, true, () => {});
-    if (c.id === "bitcoin") seen("blockchain", "block", c.name, age / late, "Bitcoin's next block", `${duration(Math.max(age, MIN))} since the last Bitcoin block. The bell rings at 70 minutes.`);
+    if (c.id === "bitcoin") seen("blockchain", "block", c.name, age / late, "Bitcoin's next block", `${duration(Math.floor(Math.max(age, MIN) / MIN) * MIN)} since the last Bitcoin block. The bell rings at 70 minutes.`);
   }
   need("blockchain", "blocks", chains === 4);
   // services
