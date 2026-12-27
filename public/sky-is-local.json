@@ -30,6 +30,7 @@
     "This page never requests or stores the visitor's location."
   ],
   "sources": [
+    "https://db.satnogs.org/",
     "https://celestrak.org/NORAD/documentation/gp-data-formats.php",
     "https://github.com/shashwatak/satellite-js",
     "https://tinygs.com/",
