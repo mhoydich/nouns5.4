@@ -841,7 +841,7 @@ export function mount({
       [el("dt", { "data-board": w.board }, w.title), el("dd", {}, w.rule)]));
     panels.book.show("The watch book",
       el("p", {}, "One continuing event earns one strike."),
-      el("p", { class: "tb-meta" }, "The hour strips show what this browser watched. A check every 30 minutes keeps its own record. A gap marks time without evidence."),
+      el("p", { class: "tb-meta" }, "The hour strips show what this browser watched. A check that runs around the clock keeps its own record. A gap marks time without evidence."),
       ...chapters, el("h3", {}, "The tests"), rules, button("How the bells work", methods));
     if (strike) document.querySelector("dialog[open] [data-tb-book-focus]")?.focus();
   }
@@ -854,7 +854,7 @@ export function mount({
       el("p", {}, "One bell is for blockchains. One is for intelligence. Each rings when one of these things happens, and at no other time."),
       ...BOARDS.map(name => el("section", { "data-board": name, class: "tb-rules" }, el("h3", {}, NAME[name]),
         el("ul", {}, ...Object.values(WATCHES).filter(w => w.board === name).map(w => el("li", {}, w.rule))), hear(name))),
-      el("p", {}, "Something that keeps going on rings once. This page catches what happens while it's open, and a check every 30 minutes covers the rest of the day."),
+      el("p", {}, "Something that keeps going on rings once. This page catches what happens while it's open, and a check that runs around the clock covers the rest of the day."),
       el("p", {}, "Under each bell, a straight line is time it could see. A gap is time it couldn't."),
       el("details", {}, el("summary", {}, "Where the sound comes from"),
         el("p", {}, "It's the bell Jean-Claude Risset made out of plain tones at Bell Labs in 1969, for ",

@@ -6,7 +6,8 @@ name: Two Bells, every half hour
 
 on:
   schedule:
-    - cron: "11,41 * * * *"
+    # Asked for every half hour. GitHub runs these when it has room, so some come late and some not at all.
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
   push:
     branches: [main]

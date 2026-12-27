@@ -157,7 +157,7 @@ const sources = {
 
   // Vital signs, every half hour: { bitcoin: { perSecond, apps, dollars, swaps, appFees, hash (EH/s), hashChange (%, week on week), nextChange (%), nextAt }, ethereum: { ..., gwei, full (%) }, solana: {...}, tezos: { ..., cycle } }
   // perSecond: payments and calls a second. apps: dollars held in apps on the chain. dollars: dollar coins living there. swaps and appFees: the last 24 hours, in dollars. Any of them can be null.
-  vitals() { const every = 15 * MIN, job = async () => { const d = await again("desk.json"); if (d.vitals) put("vitals", d.vitals.rows, { ...d.vitals, every: 30 * MIN }); }; job.who = "Our half-hourly record"; return repeat("vitals", every, job); },
+  vitals() { const every = 15 * MIN, job = async () => { const d = await again("desk.json"); if (d.vitals) put("vitals", d.vitals.rows, { ...d.vitals, every: HOUR }); }; job.who = "Our half-hourly record"; return repeat("vitals", every, job); },
 
   // Coins that promise to be a dollar: [{ id, sym, name, size, backing, price, second }]
   pegs() {
@@ -202,10 +202,10 @@ const sources = {
   },
 
   // New reports: { blockchain: [{ title, url, t, from }], intelligence: [...], papers: [{ title, url, t, votes, from }], sources: [...] }
-  wire() { const every = 15 * MIN, job = async () => { const w = await again("wire.json"); put("wire", w, { at: w.at, source: `${w.sources.filter(s => s.ok).length} publishers checked`, url: null, every: 30 * MIN }); }; job.who = "Our half-hourly record"; return repeat("wire", every, job); },
+  wire() { const every = 15 * MIN, job = async () => { const w = await again("wire.json"); put("wire", w, { at: w.at, source: `${w.sources.filter(s => s.ok).length} publishers checked`, url: null, every: HOUR }); }; job.who = "Our half-hourly record"; return repeat("wire", every, job); },
 
   // What the desk has seen since it opened: { since, rates, arrivals, incidents: { id: { name, page, since, list } }, strikes }
-  history() { const every = 15 * MIN, job = async () => { const h = await again("history.json"); put("history", h, { at: h.at, source: "Checked every 30 minutes", url: "https://github.com/mhoydich/nouns5.4/tree/two-bells-data", every: 30 * MIN }); }; job.who = "Our half-hourly record"; return repeat("history", every, job); }
+  history() { const every = 15 * MIN, job = async () => { const h = await again("history.json"); put("history", h, { at: h.at, source: "Checked around the clock", url: "https://github.com/mhoydich/nouns5.4/tree/two-bells-data", every: HOUR }); }; job.who = "Our half-hourly record"; return repeat("history", every, job); }
 };
 
 // A second opinion before a block bell rings: how old is the newest block according to somebody else? Milliseconds, or null if nobody else will say.
