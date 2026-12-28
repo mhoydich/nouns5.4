@@ -119,7 +119,7 @@ export const CLOCKS = {
   bitcoin: { every: 600, late: 70 * MIN, say: "about every ten minutes, and never on time" },
   ethereum: { every: 12, late: 60e3, say: "every 12 seconds" },
   tezos: { every: 6, late: 60e3, say: "every 6 seconds" },
-  solana: { every: 0.4, late: 20e3, say: "more than twice a second" }
+  solana: { every: 0.2, late: 20e3, say: "more than four times a second" }
 };
 export function median(a) {
   if (!a.length) return null;

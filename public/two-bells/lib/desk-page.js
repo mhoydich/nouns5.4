@@ -4,11 +4,12 @@ import { list as andList,
   FOUR, HOUR, MIN, SENTENCE, SENTENCE_TOKENS, arrow, exactly, dailyMoves,
   duration, edge, expense, move, novels, number, price, rate, unusual
 } from "./sums.js";
+import { partOfDay } from "./minute.js";
 import * as furniture from "./furniture.js";
 
 const {
   el, external, sourceLine, missing, modelPair, coinQuote,
-  published, reading, readSetting, timeLabel, writeSetting, bulletinSnapshot, age
+  published, reading, readSetting, timeLabel, writeSetting, bulletinSnapshot, age, pacificParts
 } = furniture;
 const $ = id => document.getElementById(id);
 const finite = Number.isFinite;
@@ -81,6 +82,9 @@ const exact = $("receipt-exact"), posting = $("receipt-posting"), verdict = $("r
 const estimate = $("receipt-estimate"), methods = $("receipt-methods");
 const feeSource = $("receipt-fees"), writerSource = $("receipt-writer-source");
 text($("receipt-sentence"), SENTENCE);
+// The receipt is worked out again whenever a price moves, so its dateline moves too.
+const dateline = () => text($("receipt-when"), `${new Date().toLocaleDateString("en-US", { weekday: "long", timeZone: "America/Los_Angeles" })} ${partOfDay(pacificParts().hour)} in El Segundo`);
+dateline(); setInterval(dateline, MIN);
 text($("receipt-token-count"), `Estimated at ${number(SENTENCE_TOKENS)} output tokens, excluding the prompt.`);
 
 function bitcoinComparison(quote) {
