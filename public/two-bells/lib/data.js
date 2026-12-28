@@ -123,18 +123,23 @@ const sources = {
   // Blocks as they land: { bitcoin: { height, at, seen: [times], gaps: [seconds, newest first], median, second }, ... }
   // `seen` holds the last two minutes of arrivals (Bitcoin: the last fifteen). `at` is when the newest one landed.
   blocks() {
-    const B = Object.fromEntries(FOUR.map(c => [c.id, { height: null, at: null, seen: [], gaps: [], median: null, second: null, from: null }])), stops = []; let push = 0, stopped = false;
+    const B = Object.fromEntries(FOUR.map(c => [c.id, { height: null, at: null, seen: [], gaps: [], median: null, second: null, from: null }])), stops = []; let push = 0, told = 0, stopped = false;
     const say = () => { if (!push) push = setTimeout(() => { push = 0; put("blocks", B, { at: Date.now(), source: "Public nodes", url: null, every: 20e3 }); }, 120); };
-    const land = (id, height, at, from) => { const b = B[id]; if (b.height != null && height <= b.height) return; if (b.at && id !== "solana") b.gaps.unshift(Math.max(0, (at - b.at) / 1000)); b.height = height; b.at = at; b.from = from; b.seen.push(at);
+    const land = (id, height, at, from) => { const b = B[id]; if (b.height != null && height <= b.height) return; const n = b.height == null ? 1 : height - b.height; if (b.at && id !== "solana" && n === 1) b.gaps.unshift(Math.max(0, (at - b.at) / 1000));
+      if (id !== "bitcoin" && b.at && at - b.at < CLOCKS[id].late) for (let i = 1, m = Math.min(n, Math.round((at - b.at) / 1000 / CLOCKS[id].every)); i < m; i++) b.seen.push(b.at + (at - b.at) * i / m);   // the numbering says some got past us, so they're spaced evenly, and never more than there was time for
+      b.height = height; b.at = at; b.from = from; b.seen.push(at);
       const keep = id === "bitcoin" ? 15 : Math.ceil(130 / CLOCKS[id].every); if (b.seen.length > keep) b.seen.splice(0, b.seen.length - keep); b.gaps.length = Math.min(b.gaps.length, 60);
       if (id === "solana") { if (b.seen.length > 20) b.median = (b.seen.at(-1) - b.seen[0]) / 1000 / (b.seen.length - 1); } else if (b.gaps.length) b.median = median(b.gaps); say(); };
     const line = (id, url, hi, read, quiet) => { let ws, tries = 0, last = Date.now(); const open = () => { if (stopped) return; ws = new WebSocket(url); ws.onopen = () => ws.send(JSON.stringify(hi)); ws.onmessage = e => { try { last = Date.now(); tries = 0; read(JSON.parse(e.data)); } catch {} }; ws.onclose = () => { if (!stopped) setTimeout(open, Math.min(30e3, 1500 * ++tries)); }; }; open();
-      const dog = setInterval(() => { if (Date.now() - last > quiet) { last = Date.now(); try { ws.close(); } catch {} } }, 10e3); stops.push(() => { clearInterval(dog); try { ws.close(); } catch {} }); };
+      const dog = setInterval(() => { if (Date.now() - last > quiet) { last = Date.now(); try { ws.close(); } catch {} } }, Math.min(10e3, quiet / 2)); stops.push(() => { clearInterval(dog); try { ws.close(); } catch {} }); };
     line("bitcoin", "wss://mempool.space/api/v1/ws", { action: "want", data: ["blocks"] }, m => { const L = m.blocks || (m.block ? [m.block] : []); for (const b of L) land("bitcoin", b.height, b.timestamp * 1000, "mempool.space"); }, 10 * MIN);
     ask("https://mempool.space/api/v1/blocks").then(L => { const b = B.bitcoin, s = [...L].sort((x, y) => x.height - y.height); b.gaps = s.slice(1).map((x, i) => Math.max(0, x.timestamp - s[i].timestamp)).reverse(); b.seen = s.map(x => x.timestamp * 1000); b.height = s.at(-1).height; b.at = s.at(-1).timestamp * 1000; b.median = median(b.gaps); b.from = "mempool.space"; say(); }).catch(() => {});
     line("ethereum", "wss://ethereum-rpc.publicnode.com", { jsonrpc: "2.0", id: 1, method: "eth_subscribe", params: ["newHeads"] }, m => { const r = m.params?.result; if (r) land("ethereum", parseInt(r.number, 16), Date.now(), "PublicNode"); }, 60e3);
     rpc("https://ethereum-rpc.publicnode.com", "eth_getBlockByNumber", ["latest", false]).then(b => land("ethereum", parseInt(b.number, 16), parseInt(b.timestamp, 16) * 1000, "PublicNode")).catch(() => {});   // the one that's already there, so nobody waits for the next
-    line("solana", "wss://solana-rpc.publicnode.com", { jsonrpc: "2.0", id: 1, method: "slotSubscribe" }, m => { const r = m.params?.result; if (r) land("solana", r.slot, Date.now(), "PublicNode"); }, 25e3);
+    line("solana", "wss://solana-rpc.publicnode.com", { jsonrpc: "2.0", id: 1, method: "slotSubscribe" }, m => { const r = m.params?.result; if (r) { if (r.slot > B.solana.height) told++; land("solana", r.slot, Date.now(), "PublicNode"); } }, 8e3);
+    // That feed can fall behind, or stop without hanging up. When it's told us less than it should have, we ask for the number.
+    pulse = async () => { try { land("solana", await rpc("https://solana-rpc.publicnode.com", "getSlot", [{ commitment: "processed" }]), Date.now(), "PublicNode"); } catch {} };
+    const chase = setInterval(() => { const enough = told >= 9; told = 0; if (!enough && !document.hidden) pulse(); }, 3e3); stops.push(() => clearInterval(chase));
     const head = async () => { if (document.hidden && Math.random() < 0.6) return; try { const h = await ask("https://api.tzkt.io/v1/head", { ms: 5000 }); land("tezos", h.level, Date.parse(h.timestamp), "TzKT"); } catch {} };
     const tez = setInterval(head, 3500); head(); stops.push(() => clearInterval(tez));
     return () => { stopped = true; stops.forEach(f => f()); };
@@ -219,7 +224,9 @@ export async function secondOpinion(id) {
   return null;                                               // nobody independent offers Solana for free, so Solana's bell stays quiet
 }
 
+let pulse = async () => {};
 export const desk = {
+  pulse: () => pulse(),                                      // ask Solana for its number right now
   on(key, f) { if (!hears.has(key)) hears.set(key, new Set()); hears.get(key).add(f); const r = readings.get(key); if (r) f(r); return () => hears.get(key).delete(f); },
   get: key => readings.get(key) || null,
   start(keys) { for (const k of keys) if (!running.has(k) && sources[k]) running.set(k, sources[k]()); },

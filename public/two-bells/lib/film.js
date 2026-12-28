@@ -122,7 +122,7 @@ function lanes(g, f) {
     write(g, name, m, y + 5 * u, { size: 13 * u, weight: 600 });
     g.strokeStyle = FAINT; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, y + 0.5); g.lineTo(X(now), y + 0.5); g.stroke();
     for (const at of seen) { const age = (now - at) / 1000, k = 1 + 0.7 * (1 - clamp(age / 0.5)); g.fillStyle = age < 0.5 ? YELLOW : PAPER; if (id === "solana") g.fillRect(X(at) - size / 2, y - 7 * u * k, size, 14 * u * k); else g.fillRect(X(at) - size * k / 2, y - size * k / 2, size * k, size * k); }
-    write(g, String(d.landed?.(id) ?? seen.length), w - m, y + 6 * u, { size: 17 * u, face: MONO, weight: 500, align: "right", color: seen.length ? PAPER : DIM });
+    write(g, String(d.landed(id) ?? "–"), w - m, y + 6 * u, { size: 17 * u, face: MONO, weight: 500, align: "right", color: seen.length ? PAPER : DIM });
     if (id === "bitcoin" && !seen.length && b?.at) { const min = Math.max(0, Math.round((now - b.at) / MIN)); const copy = min < 1 ? "last one under a minute ago" : `last one ${min} ${min === 1 ? "minute" : "minutes"} ago`; font(g, 12 * u); g.fillStyle = NIGHT; g.fillRect(x0, y - 10 * u, g.measureText(copy).width + 8 * u, 20 * u); write(g, copy, x0 + 2 * u, y + 4 * u, { size: 12 * u, color: DIM }); }
   });
 }
