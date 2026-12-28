@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { transform } from "esbuild";
-import { quietSections } from "./open-ad-network-pages.mjs";
+import { quietSections, visitsQuietPromise } from "./open-ad-network-pages.mjs";
 
 const publicDir = resolve(import.meta.dirname, "../public");
 
@@ -40,10 +40,16 @@ for (const file of files) {
   );
   assert.equal((html.match(/data-pointcast-network/g) || []).length, 1);
   assert.equal((html.match(/https:\/\/pointcast\.xyz\/open-ad-network\.js/g) || []).length, 1);
+  if (visitsQuietPromise.test(html)) {
+    assert.doesNotMatch(html, /https:\/\/pointcast\.xyz\/visits\.js/, `quiet promise respected on ${file}`);
+  } else {
+    assert.equal((html.match(/https:\/\/pointcast\.xyz\/visits\.js/g) || []).length, 1, `visits.js present once on ${file}`);
+    assert.match(html, /<script\s+src="https:\/\/pointcast\.xyz\/visits\.js"\s+defer><\/script>/, `visits.js deferred on ${file}`);
+  }
 }
 
 for (const file of every.filter(quiet)) {
-  assert.doesNotMatch(await readFile(file, "utf8"), /open-ad-network\.js|data-pointcast-network/, `nothing is advertised on ${file}`);
+  assert.doesNotMatch(await readFile(file, "utf8"), /open-ad-network\.js|data-pointcast-network|pointcast\.xyz\/visits\.js/, `nothing is advertised or counted on ${file}`);
 }
 
 // Every script written into a page still has to read as a script after the build has added to the page.

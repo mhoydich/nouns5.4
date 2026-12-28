@@ -3,6 +3,11 @@
 // Two Bells shows prices, so nothing is advertised beside them.
 export const quietSections = ["communications-lab", "ai-thesis-atlas", "shelf", "two-bells"];
 
+// Pages that promise nothing leaves the browser stay uncounted too.
+export const visitsQuietPromise = /nothing leaves your browser|no tracking|no analytics|nobody.{0,3}s counting/i;
+export const visitsScriptUrl = "https://pointcast.xyz/visits.js";
+export const visitsScriptElement = `  <script src="${visitsScriptUrl}" defer></script>`;
+
 // Whether nothing but spaces comes before this point on its line.
 export const startsItsLine = (html, index) => !html.slice(html.lastIndexOf("\n", index) + 1, index).trim();
 

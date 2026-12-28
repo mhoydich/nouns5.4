@@ -123,9 +123,13 @@ assert.match(details[0], /<nav\b/);
 assert.equal(byTag("form").length, 0, "intake remains on established routes");
 for (const { attrs } of tags) assert.ok(!Object.keys(attrs).some((name) => /^on[a-z]+$/i.test(name)), "no inline event handlers");
 const runtimeScripts = byTag("script").filter(({ attrs }) => attrs.type !== "application/ld+json");
-assert.equal(runtimeScripts.length, 1, "only the existing optional footer network runtime is present");
-assert.equal(runtimeScripts[0].attrs.src, "https://pointcast.xyz/open-ad-network.js");
+assert.deepEqual(
+  runtimeScripts.map(({ attrs }) => attrs.src),
+  ["https://pointcast.xyz/open-ad-network.js", "https://pointcast.xyz/visits.js"],
+  "only the optional footer network and cookie-free page-count runtimes are present",
+);
 assert.match(runtimeScripts[0].source, /\basync\b/);
+assert.match(runtimeScripts[1].source, /\bdefer\b/);
 const footer = home.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)[1];
 assert.equal((home.match(/data-pointcast-network/g) || []).length, 1);
 assert.match(footer, /data-pointcast-network[^>]*data-placement="footer"/);
