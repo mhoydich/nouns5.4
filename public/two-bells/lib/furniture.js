@@ -7,6 +7,7 @@
  */
 import { desk, soft, waiting } from "./data.js";
 import { watch } from "./watch.js";
+import { choose } from "./voices.js";
 import {
   FOUR, HOUR, MIN, WATCHES, arrow, bulletin, dailyMoves, expense, move,
   number, price, rate, sayTime, unusual
@@ -32,7 +33,7 @@ const DECAY = 4, TAIL = 2 ** -10, STRIKE_GAIN = 0.0135;
 const $ = id => document.getElementById(id);
 const finite = Number.isFinite;
 const validTime = t => finite(t) && t > 0 && t <= 8.64e15;
-const array = value => Array.isArray(value) ? value : [];
+export const array = value => Array.isArray(value) ? value : [];
 const real = strike => strike && strike.by !== "practice" && validTime(strike.t);
 const measured = s => typeof s === "string" && s.trim() && !/\b(?:NaN|Infinity)\b/.test(s);
 const byNewest = (a, b) => b.t - a.t;
@@ -449,7 +450,7 @@ function closest(bell) {
     el("p", {}, n.text));
 }
 
-function audioBell() {
+export function bellSound() {
   let context;
   const resume = async () => {
     try {
@@ -589,7 +590,7 @@ function reader(panel, snapshot, highlight) {
     el("div", { class: "tb-bulletin-actions" }, back, next, stop), transcript);
   panel.hidden = true;
   let parts = [], index = 0, generation = 0, speaking = false;
-  let synthesis, voices = [], utterance, origin;
+  let synthesis, voices = [], pitches = [1, 1], utterance, origin;
 
   function show(i) {
     const part = parts[i];
@@ -624,7 +625,8 @@ function reader(panel, snapshot, highlight) {
     show(i);
     const part = parts[i];
     utterance = new SpeechSynthesisUtterance(part.text);
-    const voice = voices[part.who === "Calendar" ? 0 : 1];
+    const seat = part.who === "Calendar" ? 0 : 1, voice = voices[seat];
+    utterance.pitch = pitches[seat];
     utterance.lang = "en-US";
     if (voice) utterance.voice = voice;
     utterance.rate = 1.03;
@@ -659,12 +661,9 @@ function reader(panel, snapshot, highlight) {
       transcript.open = false;
       synthesis = window.speechSynthesis;
       if (synthesis && typeof window.SpeechSynthesisUtterance === "function") {
-        const rank = v => (v.localService ? 0 : 2) + (/^en\b/i.test(v.lang) ? 0 : 1);
-        const available = [...synthesis.getVoices()].sort((a, b) => rank(a) - rank(b));
-        const identity = v => v?.voiceURI || `${v?.name}/${v?.lang}`;
-        const first = available[0];
-        const distinct = available.find(v => identity(v) !== identity(first));
-        voices = [first, distinct || first];
+        const cast = choose(synthesis.getVoices());
+        voices = [cast.Calendar.voice, cast.Calculator.voice];
+        pitches = [cast.Calendar.pitch, cast.Calculator.pitch];
         speaking = true;
         text(stop, "Stop bulletin");
         speak(0, generation);
@@ -692,7 +691,7 @@ export function mount({
   let enabled = false, lobby = false, wake = null, wakePending = false;
   let tokenSeen = Boolean(readSetting("token-seen", false));
   let tapePaused = Boolean(readSetting("tape-paused", false));
-  const audio = audioBell();
+  const audio = bellSound();
   const panels = { evidence: sheet(), record: sheet(), book: sheet(), methods: sheet(), more: sheet(), token: sheet() };
   const live = el("div", { class: "tb-live", "aria-live": "polite", "aria-atomic": "true" });
   const code = el("div", { class: "tb-code", hidden: true, "aria-hidden": "true" });
@@ -885,7 +884,8 @@ export function mount({
       sound.setAttribute("aria-pressed", String(enabled));
     }, { "aria-pressed": String(enabled) });
     const actions = el("div", { class: "tb-actions" },
-      button("Read me the news · 45 sec", () => { panels.more.close(); openNews(); }),
+      el("a", { href: `${root}minute/`, class: "tb-more-link" }, "Play the minute"),
+      button("Read me the news here · 45 sec", () => { panels.more.close(); openNews(); }),
       sound, button("How the bells work", methods), button("What's a token?", explainToken),
       tapeControl, button("Lobby mode", () => { panels.more.close(); setLobby(true); }));
     const shortcuts = el("dl", { class: "tb-facts" },

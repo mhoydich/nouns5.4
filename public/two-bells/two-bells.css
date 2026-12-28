@@ -308,6 +308,7 @@ img, svg { display: block; max-inline-size: 100%; }
 .tb-dialog-body a:not(.tb-source a) { display: inline-flex; min-block-size: 44px; align-items: center; }
 .tb-dialog-body kbd { font-family: var(--mono); }
 .tb-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tb-actions .tb-more-link { padding-inline: 10px; border: 1px solid var(--muted); color: inherit; text-decoration: none; }
 .tb-strikes { padding: 0; list-style: none; }
 .tb-strikes > li { border-block-start: 1px solid var(--rule); }
 .tb-strikes button { inline-size: 100%; border: 0; text-align: start; padding-block: 5px; }
@@ -504,7 +505,7 @@ dialog p a { display: inline; min-block-size: 0; padding: 0; }
 
 .desk-bulletin-controls { display: grid; grid-template-columns: minmax(0, 1fr) 8rem; min-block-size: 44px; }
 .desk-bulletin-controls button { border: 0; text-align: start; }
-#bulletin { padding-inline: 0 4px; font: 600 14px/18px var(--sans); }
+#minute { display: flex; align-items: center; color: var(--ink); font: 600 14px/18px var(--sans); }
 #sound { padding-inline: 4px 0; color: var(--muted); font-size: 13px; text-align: end; }
 .desk-entrances { display: grid; }
 .desk-entrances > a {

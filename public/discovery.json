@@ -81,6 +81,11 @@
           "description": "Two bells on a desk, one for blockchains and one for intelligence. Each rings only when something measurable is unusual."
         },
         {
+          "title": "The minute",
+          "url": "https://www.industrynext.xyz/two-bells/minute/",
+          "description": "Both boards in about a minute, written fresh from the live readings each time and read out by the device's own voices. Add ?on to leave it running on a screen."
+        },
+        {
           "title": "Blockchain",
           "url": "https://www.industrynext.xyz/two-bells/blockchain/",
           "description": "Coin prices, four block clocks, what a payment costs, dollar coins and new reports, each with its source and time.",

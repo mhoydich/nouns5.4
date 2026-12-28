@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101A23">
+  <title>The minute · Two Bells</title>
+  <meta name="description" content="Blockchains and AI in about a minute, read out by a Calendar and a Calculator. It's written fresh from live readings every time you press play.">
+  <link rel="canonical" href="https://www.industrynext.xyz/two-bells/minute/">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icon-180.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Industry Next">
+  <meta property="og:url" content="https://www.industrynext.xyz/two-bells/minute/">
+  <meta property="og:title" content="The minute, from Two Bells">
+  <meta property="og:description" content="Blockchains and AI in about a minute. It's written fresh every time you press play.">
+  <meta property="og:image" content="https://www.industrynext.xyz/two-bells/minute/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Two small Nouns, a Calendar and a Calculator, at a news desk in front of a dark screen.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../two-bells.css">
+  <link rel="stylesheet" href="minute.css">
+  <script defer src="../vendor/office-traits.js"></script>
+  <script defer src="../vendor/office-noun.js"></script>
+  <script type="module" src="../lib/minute-page.js"></script>
+</head>
+<body class="mn">
+  <header class="mn-top">
+    <a class="mn-home" href="../">Two Bells</a>
+    <h1>The minute</h1>
+    <span class="mn-clock" id="clock"></span>
+  </header>
+
+  <main class="mn-set" id="set">
+    <div class="mn-screen">
+      <canvas id="screen" role="img" aria-label="A clock, showing the time in El Segundo"></canvas>
+      <p class="mn-credit" id="credit"></p>
+    </div>
+
+    <figure class="desk-stage mn-desk" id="desk" aria-hidden="true">
+      <img class="desk-plate" src="../art/desk.webp" width="1240" height="468" alt="">
+      <img class="desk-lamp" src="../art/desk-lamp.webp" width="1240" height="468" alt="">
+      <span class="desk-noun" data-speaker="Calendar"></span>
+      <span class="desk-noun" data-speaker="Calculator"></span>
+      <span class="desk-mic"></span>
+    </figure>
+
+    <p class="mn-caption" id="caption"><strong id="who">Calendar</strong><span id="words">Getting the latest numbers.</span></p>
+
+    <div class="mn-run">
+      <div class="mn-beats" id="beats" role="group" aria-label="Go to a line"></div>
+      <div class="mn-controls">
+        <button id="play" class="mn-play" type="button">Play the minute</button>
+        <button id="voice" type="button" aria-pressed="true">Voices on</button>
+        <button id="wall" type="button">Leave it on</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="mn-crawl" id="crawl" aria-hidden="true"><div class="mn-crawl-track"></div></div>
+
+  <section class="mn-under">
+    <details id="script"><summary>Read it instead</summary><ol id="lines"></ol></details>
+    <p>It’s written by code from the same live readings as the boards, the moment you press play, so it’s never the same twice. The voices are your own device’s. Nothing in it is advice.</p>
+    <p><b>Leave it on</b> plays it over and over without the voices, for a wall or a spare screen. Tap anywhere to stop.</p>
+    <p class="mn-doors"><a href="../">The desk</a> <a href="../blockchain/" data-board="blockchain">Blockchain</a> <a href="../intelligence/" data-board="intelligence">Intelligence</a> <button id="send" type="button">Send the minute</button></p>
+    <p class="tb-meta">Industry Next · El Segundo · Office Nouns</p>
+  </section>
+  <p class="tb-live" id="live" aria-live="polite"></p>
+</body>
+</html>
