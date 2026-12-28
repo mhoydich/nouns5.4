@@ -1,5 +1,5 @@
 // sums.js: every sum and every sentence on Two Bells, with nothing about the page in it.
-// The same file runs in the visitor's browser and in the half-hourly collector (scripts/two-bells-collect.mjs),
+// The same file runs in the visitor's browser and in the collector (scripts/two-bells-collect.mjs),
 // so the two can never disagree about what counts as unusual.
 
 export const MIN = 60e3, HOUR = 3600e3, DAY = 86400e3;

@@ -8,7 +8,7 @@
 //        rung    a bell rang in the last hour          over   it rang earlier and the reason is still true
 //        partial we can't see everything we need       nearest { title, text, near } the closest any test is to ringing, near is 0 to 1
 //   watch.hour("blockchain")    { from, to, watched: [[a, b], ...], strikes: [strike, ...] }  the last sixty minutes, for the strip
-//   watch.book("blockchain")    every strike we know of, newest first, from this browser and from the half-hour job
+//   watch.book("blockchain")    every strike we know of, newest first, from this browser and from our own check
 //   watch.today()               { minutes, strikes }  what this browser has seen since midnight
 //   watch.onStrike(f)           f(strike) at the moment a bell rings
 //   strike: { t, board, kind, subject, text, facts, by: "this browser" | "collector", ended }
