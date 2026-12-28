@@ -48,4 +48,5 @@ const canvas=$('wave'),ctx=canvas.getContext('2d');function wave(){requestAnimat
 try{const response=await fetch('../data/image-data.json');if(!response.ok)throw Error('asset response');data=await response.json();const tone=params.get('tone');if(room==='frequency'&&tone!==null&&/^\\d{1,2}$/.test(tone)&&Number(tone)<=11){frequencyOverride=Number(tone);$('frequency').value=tone}const incoming=params.get('seed');const valid=incoming!==null&&/^\d{1,10}$/.test(incoming)&&Number(incoming)<=4294967295;make(valid?Number(incoming):crypto.getRandomValues(new Uint32Array(1))[0]);render();$('status').textContent='READY • TAP TO HEAR';$('play').disabled=false;if(valid)reveal();}catch{$('status').textContent='CC0 TRAITS UNAVAILABLE • PLEASE RELOAD'}
 </script>
   <script async src="https://pointcast.xyz/open-ad-network.js"></script>
+  <script src="https://pointcast.xyz/visits.js" defer></script>
 </body></html>
