@@ -1,7 +1,7 @@
 // minute-page.js: the set. It takes the readings, writes the minute, and plays it: words, picture and voice together.
 import { desk } from "./data.js";
 import { watch } from "./watch.js";
-import { DAY, HOUR, arrow, dailyMoves, move, price, unusual } from "./sums.js";
+import { DAY, FOUR, HOUR, arrow, dailyMoves, move, price, unusual } from "./sums.js";
 import { age, array, bellSound, coinQuote, el, external, freshValue, modelPair, pacificParts, reading, readSetting, timeLabel, writeSetting } from "./furniture.js";
 import { minute, movers, pick, rangAt, seconds, tidy } from "./minute.js";
 import { screen } from "./film.js";
@@ -10,13 +10,16 @@ import { speaker } from "./voices.js";
 const $ = id => document.getElementById(id), body = document.body, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const film = screen($("screen"), { calm }), bell = bellSound(), voice = speaker(), PT = "America/Los_Angeles", BOARDS = ["blockchain", "intelligence"];
 const says = (o, t = Date.now()) => new Intl.DateTimeFormat("en-US", { timeZone: PT, ...o }).format(t);
-let speaking = readSetting("minute-voices", true), state = "ready", wall = false, lines = [], at = 0, from = 0, first = 0, began = 0, lasts = 0, timer = 0, facts = null, lock = null, ends = 0;
+let speaking = readSetting("minute-voices", true), state = "ready", wall = false, lines = [], at = 0, from = 0, first = {}, began = 0, lasts = 0, timer = 0, facts = null, lock = null, ends = 0;
 
 for (const [who, day] of [["Calendar", 11], ["Calculator", 12]]) if (typeof OfficeNoun !== "undefined") $("desk").querySelector(`[data-speaker="${who}"]`).innerHTML = OfficeNoun.svg(OfficeNoun.forDay(day)).replace(/<rect\b(?=[^>]*\bwidth\s*=\s*["']100%["'])[^>]*>/i, "");
 
 // ------------------------------------------------------------------ what the desk knows right now
-const landed = id => { const b = desk.get("blocks")?.value?.[id], seen = array(b?.seen).filter(t => t >= from && t <= Date.now()).length; return id === "solana" && b?.height && first ? Math.max(seen, b.height - first) : seen; };   // Solana by its own numbering: at five a second a busy phone misses a few
-const begin = () => { from = Date.now(); first = desk.get("blocks")?.value?.solana?.height || 0; };
+// Blocks since the minute began. Null if we weren't listening then, or the line's gone quiet since. Solana goes by its own numbering, because at five a second a few get past us.
+const QUIET = { solana: 8e3, tezos: 40e3, ethereum: 40e3, bitcoin: Infinity };
+const landed = id => { const b = desk.get("blocks")?.value?.[id]; const now = Date.now(); return !first[id] || !b?.height || now - b.at > QUIET[id] ? null : id === "solana" ? b.height - first[id] : array(b.seen).filter(t => t >= from && t <= now).length; };
+const begin = () => { const B = desk.get("blocks")?.value; from = Date.now(); first = Object.fromEntries(FOUR.map(c => [c.id, B?.[c.id]?.height || 0])); const mine = first; desk.pulse().then(() => { const h = desk.get("blocks")?.value?.solana?.height; if (h && Date.now() - from < 2500) mine.solana = h; }); };
+setInterval(() => { if (state === "playing" && [at, at + 1].some(i => lines[i]?.plate === "lanes")) desk.pulse(); }, 1500);      // so the count's fresh when they get to it
 function gather() {
   const now = Date.now(), p = pacificParts(now), q = coinQuote("bitcoin"), closes = freshValue("year")?.BTC, days = array(closes).length ? dailyMoves(closes) : [];
   const btc = q.state !== "late" && Number.isFinite(q.value) ? { price: q.value, d1: q.d1 } : null, coins = freshValue("coins"), models = array(freshValue("models")).filter(m => m?.in > 0);
