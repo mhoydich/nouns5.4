@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // two-bells-collect.mjs FOLDER
-// The half-hour job behind industrynext.xyz/two-bells. It reads public pages that a browser can't read for itself,
+// The job behind industrynext.xyz/two-bells. It reads public pages that a browser can't read for itself,
 // keeps a dated record of what changed, and writes four small files. No keys, no accounts, nothing private.
 //
 //   desk.json     coins, AI models and status pages as they stood at this collection, so a page can open at once

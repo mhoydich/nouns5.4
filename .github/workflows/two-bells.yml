@@ -1,13 +1,17 @@
-# The half-hour job behind industrynext.xyz/two-bells.
+# The job behind industrynext.xyz/two-bells.
 # It reads public feeds (prices, model prices, status pages, research feeds), and keeps four small files on the
 # two-bells-data branch, which the pages read straight from GitHub. It never touches main and needs no secrets.
 # One commit a day: runs on the same day replace it, so the branch stays small and history.json carries the record.
-name: Two Bells, every half hour
+name: Two Bells, every few hours
 
 on:
   schedule:
-    # Asked for every half hour. GitHub runs these when it has room, so some come late and some not at all.
-    - cron: "7,22,37,52 * * * *"
+    # GitHub runs these when it has room. Asked four times an hour on one line, it came about every four hours (Dec 27, 2026).
+    # Each line has its own turn in the queue, so there are four of them.
+    - cron: "7 * * * *"
+    - cron: "22 * * * *"
+    - cron: "37 * * * *"
+    - cron: "52 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
