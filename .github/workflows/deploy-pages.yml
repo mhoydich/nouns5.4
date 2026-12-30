@@ -32,6 +32,9 @@ jobs:
         run: |
           mkdir _site
           cp -R public/. _site/
+          # The mirror carries the same pages as www.industrynext.xyz, so what www leaves out is left out here too.
+          rm -r _site/services/manufacturing
+          sed -i '\#/services/manufacturing/#d' _site/sitemap.xml
           cp _site/github-pages-index.html _site/index.html
           rm _site/github-pages-index.html
           rm -f _site/CNAME
