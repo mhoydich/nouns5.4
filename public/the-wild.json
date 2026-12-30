@@ -3,7 +3,9 @@
   "publisher": "Industry Next",
   "canonicalApp": "https://the-wild-x402.mhoydich.workers.dev/",
   "fieldFile": "https://www.industrynext.xyz/the-wild/",
-  "status": "learning experiment; payment gate starts fail-closed",
+  "updated": "2026-12-30",
+  "status": "learning experiment; this file describes September 4, 2026, before payments. The Wild has taken payments since September 6, 2026: read liveStatusSource",
+  "priceNote": "Read on 2026-12-30: most paid actions cost $0.01, and a candle costs $1, $3 or $9. The live manifest is the source.",
   "liveStatusSource": "https://the-wild-x402.mhoydich.workers.dev/.well-known/the-wild.json",
   "humanPath": { "action": "watch freely", "url": "https://the-wild-x402.mhoydich.workers.dev/" },
   "agentPath": {
