@@ -3,8 +3,6 @@ import { readFile, stat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { resolve, sep } from "node:path";
 import { onRequestGet as onIndexRequest } from "../functions/index.js";
-import { getRoomSnapshot } from "../functions/_lib/jam-store.js";
-import { buildRoomMeta } from "../shared/drum-jam-telemetry.js";
 
 const publicDir = fileURLToPath(new URL("../public/", import.meta.url));
 const origin = "https://www.industrynext.xyz";
@@ -145,7 +143,7 @@ assert.match(css, /\.skip-link:focus/);
 assert.match(css, /prefers-reduced-motion\s*:\s*reduce/);
 assert.match(css, /@media\s*\(max-width\s*:/);
 
-// Existing jam shares may rewrite head metadata, never the homepage body.
+// The home page is served as it is. An older jam share, /?room=NAME, goes to the room itself.
 for (const path of ["/", "/?utm_source=homepage-check"]) {
   const response = await onIndexRequest({
     request: new Request(origin + path),
@@ -154,27 +152,11 @@ for (const path of ["/", "/?utm_source=homepage-check"]) {
   assert.equal(await response.text(), home, `ordinary homepage metadata stays intact: ${path}`);
 }
 const roomId = "homepage-regression";
-const meta = buildRoomMeta(getRoomSnapshot(roomId), roomId);
 const roomResponse = await onIndexRequest({
   request: new Request(`${origin}/?room=${roomId}`),
   next: async () => new Response(home, { headers: { "Content-Type": "text/html; charset=utf-8" } }),
 });
-const roomHtml = await roomResponse.text();
-assert.equal(roomResponse.status, 200);
-assert.match(roomResponse.headers.get("Content-Type"), /text\/html/);
-assert.equal(decode(roomHtml.match(/<title>([^<]+)<\/title>/)[1]), meta.pageTitle);
-for (const [id, value] of Object.entries({
-  "meta-description": meta.description,
-  "meta-og-title": meta.socialTitle,
-  "meta-og-description": meta.socialDescription,
-  "meta-og-url": meta.shareUrl,
-  "meta-og-image": meta.ogImageUrl,
-  "meta-og-image-alt": meta.ogImageAlt,
-  "meta-twitter-title": meta.socialTitle,
-  "meta-twitter-description": meta.socialDescription,
-  "meta-twitter-image": meta.ogImageUrl,
-})) assert.equal(byId(id, roomHtml).content, value, `jam share rewrites ${id}`);
-assert.equal(byId("meta-canonical", roomHtml).href, meta.shareUrl);
-assert.equal(roomHtml.slice(roomHtml.indexOf("<body")), home.slice(home.indexOf("<body")), "jam share preserves page content");
+assert.equal(roomResponse.status, 301, "an older room share goes to the room");
+assert.equal(roomResponse.headers.get("Location"), `${origin}/jam/?room=${roomId}`);
 
-console.log(`Homepage verified: semantic landmarks, ${localReferences} local routes/assets/fragments, work and intake doors, native navigation, social metadata, and ordinary/jam sharing.`);
+console.log(`Homepage verified: semantic landmarks, ${localReferences} local routes/assets/fragments, work and intake doors, native navigation, social metadata, and older jam shares.`);

@@ -1448,7 +1448,6 @@ function renderTrafficBoard() {
             >
               ${isCurrent ? "Playing now" : "Jump in"}
             </button>
-            <a class="ghost-button button-link" href="/?room=${encodeURIComponent(room.roomId)}">View board</a>
           </div>
         </article>
       `;
