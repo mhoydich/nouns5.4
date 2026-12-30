@@ -45,3 +45,20 @@ test("the address answers in plain text, and says so when the readings can't be 
     globalThis.fetch = real;
   }
 });
+
+test("source lines follow desk.json and models with missing write price are skipped", () => {
+  const text = twoBellsText(desk, null);
+  assert.match(text, new RegExp(`## Coin prices, in US dollars\\n\\nSource: ${desk.coins.source}, ${desk.coins.url}\\.`));
+  assert.match(text, new RegExp(`## Dollar coins\\n\\nSource: ${desk.pegs.source}, ${desk.pegs.url}\\.`));
+
+  const swapped = {
+    ...desk,
+    coins: { ...desk.coins, source: "CoinGecko", url: "https://www.coingecko.com" },
+    pegs: { ...desk.pegs, source: "CoinPaprika", url: "https://coinpaprika.com" },
+    models: { ...desk.models, list: [{ short: "Broken", maker: "Test", in: 1, score: 99 }, ...desk.models.list] },
+  };
+  const swappedText = twoBellsText(swapped, null);
+  assert.match(swappedText, /## Coin prices, in US dollars\n\nSource: CoinGecko, https:\/\/www\.coingecko\.com\./);
+  assert.match(swappedText, /## Dollar coins\n\nSource: CoinPaprika, https:\/\/coinpaprika\.com\./);
+  assert.doesNotMatch(swappedText, /Broken|undefined/);
+});
