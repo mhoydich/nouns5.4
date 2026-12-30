@@ -5,8 +5,13 @@
   "operator": "Industry Next",
   "campaign": "Agents Are Very Next",
   "url": "https://www.industrynext.xyz/agents/",
-  "updated": "2026-09-11",
+  "updated": "2026-12-30",
   "contact": "mh@pointcast.xyz",
+  "site": {
+    "about": "This file is the studio's service counter. For everything else on the site, start with the guide.",
+    "guide": "https://www.industrynext.xyz/llms.txt",
+    "directory": "https://www.industrynext.xyz/discovery.json"
+  },
   "position": "An agent-services counter at Industry Next. Start with one repetitive job and a working session. A Little Lift is a proposed supervised pilot, scoped before it begins.",
   "offers": [
     {
@@ -192,8 +197,11 @@
   },
   "intake": {
     "submission": "private request submitted to /api/agent-requests",
-    "api": "/api/agent-requests",
-    "request_id": "generated in browser and reused for retries until input changes",
+    "api": "https://www.industrynext.xyz/api/agent-requests",
+    "method": "POST",
+    "content_type": "application/json",
+    "before_sending": "Ask the person you act for. A request stores their name, email and task privately for 90 days and invites a reply about scope. It books nothing and takes no payment.",
+    "request_id": "requestId is a version-4 UUID you make once. Send the same one if you retry, and a new one if anything in the request changes.",
     "storage": "private for 90 days",
     "retention_days": 90,
     "browser_persistent_storage": false,
@@ -206,14 +214,43 @@
     "takes_payment": false,
     "acknowledgment": "show received only after the server returns a stored receipt; email status is shown separately",
     "fields": [
+      "requestId",
       "name",
       "email",
       "task",
       "tools",
       "success",
       "offer",
-      "privacyConsent"
+      "privacyConsent",
+      "companyWebsite"
     ],
+    "field_rules": {
+      "all": "Every field is required, and any other field is refused.",
+      "requestId": "a version-4 UUID",
+      "name": "2 to 80 characters",
+      "email": "where to reply, up to 254 characters",
+      "task": "the repetitive job, 20 to 2,000 characters",
+      "tools": "what they use today, up to 500 characters; can be an empty string",
+      "success": "what a useful result looks like, 10 to 1,000 characters",
+      "offer": "working-session, build-day or pilot-discussion",
+      "privacyConsent": "true, once the person has agreed to have the request stored privately for 90 days and to be contacted about its scope",
+      "companyWebsite": "always an empty string"
+    },
+    "limits": {
+      "body_bytes": 16384,
+      "new_requests_per_hour_per_connection": 5
+    },
+    "responses": {
+      "201": "stored; the answer holds a receipt with the request's id",
+      "200": "this same request was already stored",
+      "400": "something is missing or out of bounds; the answer says what",
+      "403": "sent from another website's page",
+      "409": "that requestId was used for different details",
+      "413": "too large",
+      "415": "not JSON",
+      "429": "the hourly limit; try again in an hour",
+      "503": "not confirmed; retry with the same requestId"
+    },
     "automated_email_notifications": false,
     "review_mode": "manual private request desk"
   },

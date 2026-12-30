@@ -3,16 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Compute Hour Benchmark</title>
-<meta name="description" content="Operator sheet: an hour of AI compute per engine, in finished tasks, dollars, plans and outlook. Figures read Nov 8, 2026.">
+<title>What an hour of AI costs: Compute Hour | Industry Next</title>
+<meta name="description" content="What an hour of AI work costs with 16 models, and how many hard tasks each one finishes in it. Figures read November 8, 2026.">
 <link rel="canonical" href="https://www.industrynext.xyz/compute-hour/">
-<meta property="og:title" content="Compute Hour Benchmark">
-<meta property="og:description" content="Operator sheet: an hour of AI compute per engine, in finished tasks, dollars, plans and outlook. Figures read Nov 8, 2026.">
+<meta property="og:title" content="What an hour of AI costs: Compute Hour">
+<meta property="og:description" content="What an hour of AI work costs with 16 models, and how many hard tasks each one finishes in it. Figures read November 8, 2026.">
 <meta property="og:url" content="https://www.industrynext.xyz/compute-hour/">
 <meta property="og:type" content="article">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://www.industrynext.xyz/homepage/studio-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Industry Next. A studio for what comes next. AI, art, and the everyday.">
+<meta name="twitter:card" content="summary_large_image">
 
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "One hour of machine labor, priced per engine",
+        "description": "What an hour of AI work costs with 16 models, and how many hard tasks each one finishes in it. Figures read November 8, 2026.",
+        "datePublished": "2026-11-08",
+        "dateModified": "2026-12-30",
+        "author": { "@type": "Organization", "name": "Industry Next", "url": "https://www.industrynext.xyz/" },
+        "publisher": { "@type": "Organization", "name": "Industry Next", "url": "https://www.industrynext.xyz/" },
+        "mainEntityOfPage": "https://www.industrynext.xyz/compute-hour/"
+      }
+    </script>
 </head>
 <body>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -122,7 +139,7 @@ ol.steps,ul.list{margin:0;padding-left:1.2em;display:grid;gap:8px}
 <header>
   <p class="kicker">Industry Next · Operator sheet 001</p>
   <h1>One hour of machine labor, priced per engine.</h1>
-  <p class="dek measure">Before you staff a workflow with agents, know the unit economics: how many hard tasks an hour finishes, what that hour costs, and where the cheap tier is good enough. Sixteen engines, read off the public board this week.</p>
+  <p class="dek measure">Before you staff a workflow with agents, know the unit economics: how many hard tasks an hour finishes, what that hour costs, and where the cheap tier is good enough. Sixteen engines, read off the public board on November 8, 2026.</p>
   <p class="stamp">Figures read Nov 8, 2026.</p>
   <div class="findings" id="findings"></div>
 </header>
@@ -139,7 +156,29 @@ ol.steps,ul.list{margin:0;padding-left:1.2em;display:grid;gap:8px}
     <div class="chips" id="chips"></div>
   </div>
   <div class="axis" aria-hidden="true"><span class="lab">Engine (effort)</span><span class="ticks" id="ticks"></span><span class="end"></span></div>
-  <div class="rows" id="rows"></div>
+  <div class="rows" id="rows">
+    <div class="tablewrap"><table>
+    <thead><tr><th scope="col">Engine (effort)</th><th scope="col">Maker</th><th scope="col">Score</th><th scope="col">Tasks per hour</th><th scope="col">Cost per hour</th></tr></thead>
+    <tbody>
+    <tr><td>Gemini 4 Carbon (high)</td><td>Google</td><td class="num">60</td><td class="num">2.0</td><td class="num">$16</td></tr>
+    <tr><td>Claude Opus 5.5 (max)</td><td>Anthropic</td><td class="num">59</td><td class="num">2.4</td><td class="num">$24</td></tr>
+    <tr><td>GPT-6 Astra (max)</td><td>OpenAI</td><td class="num">57</td><td class="num">2.8</td><td class="num">$17</td></tr>
+    <tr><td>GPT-6.1 Sol (max)</td><td>OpenAI</td><td class="num">55</td><td class="num">3.0</td><td class="num">$3.79</td></tr>
+    <tr><td>Claude Sonnet 5.5 (max)</td><td>Anthropic</td><td class="num">55</td><td class="num">1.9</td><td class="num">$19</td></tr>
+    <tr><td>GPT-6.1 Terra (max)</td><td>OpenAI</td><td class="num">51</td><td class="num">4.5</td><td class="num">$4.30</td></tr>
+    <tr><td>Gemini 4 Argon (high)</td><td>Google</td><td class="num">50</td><td class="num">2.2</td><td class="num">$22</td></tr>
+    <tr><td>Claude Fable 5.1 (xhigh)</td><td>Anthropic</td><td class="num">50</td><td class="num">3.2</td><td class="num">$35</td></tr>
+    <tr><td>Kimi K3.1 Pro</td><td>Moonshot</td><td class="num">46</td><td class="num">1.6</td><td class="num">$5.94</td></tr>
+    <tr><td>Claude Haiku 5.5 (max)</td><td>Anthropic</td><td class="num">36</td><td class="num">3.7</td><td class="num">$1.52</td></tr>
+    <tr><td>Grok 4.7 (xhigh)</td><td>xAI</td><td class="num">35</td><td class="num">2.4</td><td class="num">$18</td></tr>
+    <tr><td>Qwen3.8 Max</td><td>Alibaba</td><td class="num">34</td><td class="num">1.0</td><td class="num">$9.84</td></tr>
+    <tr><td>DeepSeek V4.1 Flash (max)</td><td>DeepSeek</td><td class="num">33</td><td class="num">3.9</td><td class="num">$2.37</td></tr>
+    <tr><td>Gemini 3.8 Flash (high)</td><td>Google</td><td class="num">31</td><td class="num">4.1</td><td class="num">$31</td></tr>
+    <tr><td>GPT-6 Luna (max)</td><td>OpenAI</td><td class="num">28</td><td class="num">4.9</td><td class="num">$0.73</td></tr>
+    <tr><td>Gemini 3.5 Flash-Lite</td><td>Google</td><td class="num">12</td><td class="num">33.3</td><td class="num">$23</td></tr>
+    </tbody>
+    </table></div>
+  </div>
   <p class="stamp" style="margin-top:14px">Score is the Artificial Analysis Intelligence Index (higher is better). Meta's Muse Wonder and OpenAI's open gpt-oss models showed no time or cost figures on the board, so they are left out.</p>
 </section>
 

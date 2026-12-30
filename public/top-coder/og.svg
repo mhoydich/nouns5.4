@@ -8,5 +8,5 @@
   <text x="112" y="122" fill="#ff5ac8" font-family="monospace" font-size="24" font-weight="700">INDUSTRY NEXT / OPEN PROOF 001</text>
   <text x="100" y="310" fill="#dfff3f" font-family="Arial, sans-serif" font-size="202" font-weight="900" letter-spacing="-18">TOP</text>
   <text x="100" y="478" fill="#dfff3f" font-family="Arial, sans-serif" font-size="202" font-weight="900" letter-spacing="-18">CODER</text>
-  <text x="835" y="516" fill="#fffef8" font-family="monospace" font-size="25" font-weight="700">PROOF BEFORE PEDIGREE_</text>
+  <text x="1088" y="516" text-anchor="end" fill="#fffef8" font-family="monospace" font-size="25" font-weight="700">PROOF BEFORE PEDIGREE_</text>
 </svg>

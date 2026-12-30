@@ -16,19 +16,19 @@
   </url>
   <url>
     <loc>https://www.industrynext.xyz/editorial/the-wild-one-cent/</loc>
-    <lastmod>2026-09-14</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.industrynext.xyz/the-wild-one-cent.json</loc>
-    <lastmod>2026-09-14</lastmod>
+    <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.industrynext.xyz/editorial/axon-yield-engine/</loc>
-    <lastmod>2026-09-12</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -40,23 +40,23 @@
   </url>
   <url>
     <loc>https://www.industrynext.xyz/agents/</loc>
-    <lastmod>2026-09-11</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.industrynext.xyz/agents.json</loc>
-    <lastmod>2026-09-11</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.industrynext.xyz/</loc>
+    <loc>https://www.industrynext.xyz/</loc><lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.industrynext.xyz/services/</loc>
+    <loc>https://www.industrynext.xyz/services/</loc><lastmod>2026-08-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://www.industrynext.xyz/experts/</loc>
-    <lastmod>2026-08-31</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -86,7 +86,7 @@
   </url>
   <url>
     <loc>https://www.industrynext.xyz/hardware/</loc>
-    <lastmod>2026-08-03</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -98,103 +98,103 @@
   </url>
   <url>
     <loc>https://www.industrynext.xyz/sky-is-local/</loc>
-    <lastmod>2026-08-03</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.industrynext.xyz/sky-is-local.json</loc>
-    <lastmod>2026-08-03</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.industrynext.xyz/issues/001/</loc>
-    <lastmod>2026-07-31</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.industrynext.xyz/issues/002/</loc>
-    <lastmod>2026-07-31</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.industrynext.xyz/roles/playlist-editor/</loc>
+    <loc>https://www.industrynext.xyz/roles/playlist-editor/</loc><lastmod>2026-07-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.industrynext.xyz/desk/</loc>
+    <loc>https://www.industrynext.xyz/desk/</loc><lastmod>2026-07-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.industrynext.xyz/market/</loc>
+    <loc>https://www.industrynext.xyz/market/</loc><lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.industrynext.xyz/market/apply/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.industrynext.xyz/market/tumblr/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.industrynext.xyz/product/</loc>
+    <loc>https://www.industrynext.xyz/product/</loc><lastmod>2026-07-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.industrynext.xyz/jam/</loc>
+    <loc>https://www.industrynext.xyz/jam/</loc><lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.industrynext.xyz/about/</loc>
+    <loc>https://www.industrynext.xyz/about/</loc><lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.industrynext.xyz/make/</loc>
+    <loc>https://www.industrynext.xyz/make/</loc><lastmod>2026-07-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.industrynext.xyz/made/</loc>
+    <loc>https://www.industrynext.xyz/made/</loc><lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.industrynext.xyz/studio/002/</loc>
+    <loc>https://www.industrynext.xyz/studio/002/</loc><lastmod>2026-07-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.industrynext.xyz/next/</loc>
+    <loc>https://www.industrynext.xyz/next/</loc><lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.industrynext.xyz/next/tag/</loc>
+    <loc>https://www.industrynext.xyz/next/tag/</loc><lastmod>2026-07-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.industrynext.xyz/builders/001/</loc>
+    <loc>https://www.industrynext.xyz/builders/001/</loc><lastmod>2026-08-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.industrynext.xyz/editorial/credit-card-games/</loc>
-    <lastmod>2026-07-31</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -230,13 +230,13 @@
   </url>
   <url>
     <loc>https://www.industrynext.xyz/the-wild/</loc>
-    <lastmod>2026-09-04</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.industrynext.xyz/the-wild.json</loc>
-    <lastmod>2026-09-04</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -254,7 +254,7 @@
   </url>
   <url>
     <loc>https://www.industrynext.xyz/intern-read/001/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -266,19 +266,19 @@
   </url>
   <url>
     <loc>https://www.industrynext.xyz/early-career/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.industrynext.xyz/early-career.json</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-08-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.industrynext.xyz/early-career/ai-for-industry/</loc>
-    <lastmod>2026-08-02</lastmod>
+    <lastmod>2026-08-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -290,7 +290,7 @@
   </url>
   <url>
     <loc>https://www.industrynext.xyz/early-career/ai-field-kit/</loc>
-    <lastmod>2026-08-03</lastmod>
+    <lastmod>2026-08-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -314,7 +314,7 @@
   </url>
   <url>
     <loc>https://www.industrynext.xyz/top-coder/</loc>
-    <lastmod>2026-08-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -336,7 +336,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
-<url><loc>https://www.industrynext.xyz/communications-lab/</loc><lastmod>2026-10-02</lastmod></url>
+<url><loc>https://www.industrynext.xyz/communications-lab/</loc><lastmod>2026-10-18</lastmod></url>
 <url><loc>https://www.industrynext.xyz/communications-lab/briefs.json</loc><lastmod>2026-10-02</lastmod></url>
 <url><loc>https://www.industrynext.xyz/communications-lab/projects/local-messages/</loc><lastmod>2026-10-02</lastmod></url>
 <url><loc>https://www.industrynext.xyz/communications-lab/projects/listening-desk/</loc><lastmod>2026-10-02</lastmod></url>
@@ -353,24 +353,25 @@
   <url><loc>https://www.industrynext.xyz/ai-thesis-atlas/</loc><lastmod>2026-10-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.industrynext.xyz/recipes/call-or-be-called/</loc><lastmod>2026-11-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.industrynext.xyz/call-or-be-called.json</loc><lastmod>2026-11-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://www.industrynext.xyz/compute-hour/</loc><lastmod>2026-11-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.industrynext.xyz/bench/</loc></url>
-  <url><loc>https://www.industrynext.xyz/builder-001.json</loc></url>
-  <url><loc>https://www.industrynext.xyz/communications-lab/nouns-money/</loc></url>
-  <url><loc>https://www.industrynext.xyz/desk.json</loc></url>
-  <url><loc>https://www.industrynext.xyz/issue-001.json</loc></url>
-  <url><loc>https://www.industrynext.xyz/issue-002.json</loc></url>
-  <url><loc>https://www.industrynext.xyz/market.json</loc></url>
-  <url><loc>https://www.industrynext.xyz/pantone/</loc></url>
-  <url><loc>https://www.industrynext.xyz/playlist-editor.json</loc></url>
-  <url><loc>https://www.industrynext.xyz/product.json</loc></url>
-  <url><loc>https://www.industrynext.xyz/services.json</loc></url>
+  <url><loc>https://www.industrynext.xyz/compute-hour/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.industrynext.xyz/bench/</loc><lastmod>2026-11-08</lastmod></url>
+  <url><loc>https://www.industrynext.xyz/builder-001.json</loc><lastmod>2026-07-31</lastmod></url>
+  <url><loc>https://www.industrynext.xyz/communications-lab/nouns-money/</loc><lastmod>2026-10-18</lastmod></url>
+  <url><loc>https://www.industrynext.xyz/desk.json</loc><lastmod>2026-07-31</lastmod></url>
+  <url><loc>https://www.industrynext.xyz/issue-001.json</loc><lastmod>2026-07-31</lastmod></url>
+  <url><loc>https://www.industrynext.xyz/issue-002.json</loc><lastmod>2026-07-31</lastmod></url>
+  <url><loc>https://www.industrynext.xyz/market.json</loc><lastmod>2026-08-01</lastmod></url>
+  <url><loc>https://www.industrynext.xyz/pantone/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.industrynext.xyz/playlist-editor.json</loc><lastmod>2026-07-31</lastmod></url>
+  <url><loc>https://www.industrynext.xyz/product.json</loc><lastmod>2026-07-31</lastmod></url>
+  <url><loc>https://www.industrynext.xyz/services.json</loc><lastmod>2026-07-28</lastmod></url>
   <url><loc>https://www.industrynext.xyz/services/manufacturing/</loc></url>
-  <url><loc>https://www.industrynext.xyz/shelf/</loc></url>
-  <url><loc>https://www.industrynext.xyz/signal/</loc></url>
-  <url><loc>https://www.industrynext.xyz/tag-open-build.json</loc></url>
-  <url><loc>https://www.industrynext.xyz/two-bells/</loc><lastmod>2026-12-27</lastmod><changefreq>hourly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.industrynext.xyz/two-bells/minute/</loc><lastmod>2026-12-28</lastmod><changefreq>hourly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.industrynext.xyz/two-bells/blockchain/</loc><lastmod>2026-12-27</lastmod><changefreq>hourly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.industrynext.xyz/two-bells/intelligence/</loc><lastmod>2026-12-27</lastmod><changefreq>hourly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.industrynext.xyz/shelf/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.industrynext.xyz/signal/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.industrynext.xyz/tag-open-build.json</loc><lastmod>2026-07-31</lastmod></url>
+  <url><loc>https://www.industrynext.xyz/two-bells/</loc><lastmod>2026-12-30</lastmod><changefreq>hourly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.industrynext.xyz/two-bells/minute/</loc><lastmod>2026-12-30</lastmod><changefreq>hourly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.industrynext.xyz/two-bells/blockchain/</loc><lastmod>2026-12-30</lastmod><changefreq>hourly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.industrynext.xyz/two-bells/intelligence/</loc><lastmod>2026-12-30</lastmod><changefreq>hourly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.industrynext.xyz/signal/luck-radio/</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>

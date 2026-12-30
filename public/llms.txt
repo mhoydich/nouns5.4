@@ -1,6 +1,6 @@
 # Industry Next
 
-> An independent AI and creative studio in El Segundo, California.
+> Michael Hoydich's independent AI and creative studio in El Segundo, California. It builds working AI tools and prototypes for organizations, and publishes its own playable experiments and essays.
 
 Use GET to read these public resources. Dates and terms belong to each source. Publishing, submitting an inquiry, joining a room or using a wallet is a separate action that requires user intent.
 
@@ -8,36 +8,62 @@ Use GET to read these public resources. Dates and terms belong to each source. P
 
 ## Studio
 
-- [Industry Next](https://www.industrynext.xyz/) An independent AI and creative studio in El Segundo, California.
-- [Studio services](https://www.industrynext.xyz/services/) Browse the work and how to start a project. [JSON](https://www.industrynext.xyz/services.json)
-- [Agent services](https://www.industrynext.xyz/agents/) Read the Hoydich General Store service catalog and terms. [JSON](https://www.industrynext.xyz/agents.json)
-- [AI working sessions](https://www.industrynext.xyz/help/) See the session format and preparation notes. [JSON](https://www.industrynext.xyz/help.json)
-- [Expert network](https://www.industrynext.xyz/experts/) Read the public guide to the network. [JSON](https://www.industrynext.xyz/experts.json)
+- [Industry Next](https://www.industrynext.xyz/) The front page: current work, field notes and how to bring a question.
+- [AI working sessions](https://www.industrynext.xyz/help/) A Working Session is $350 for 75 minutes plus preparation. A Build Day is $2,500. [JSON](https://www.industrynext.xyz/help.json)
+- [Studio services](https://www.industrynext.xyz/services/) Larger builds for organizations. The Starter Kit is a fixed $50,000 for five weeks. [JSON](https://www.industrynext.xyz/services.json)
+- [Expert network](https://www.industrynext.xyz/experts/) A small group of experts tests an AI system for two weeks, from $12,500. [JSON](https://www.industrynext.xyz/experts.json)
+- [Agent services](https://www.industrynext.xyz/agents/) The Hoydich General Store: the same sessions, for one repetitive job. [JSON](https://www.industrynext.xyz/agents.json)
+
+To ask about any of these services, write to mh@pointcast.xyz or use the form at https://www.industrynext.xyz/agents/#request. A program acting for somebody finds the form's address and rules under `intake` in https://www.industrynext.xyz/agents.json. Fit, scope, timing and payment are agreed before anything is booked.
 
 ## Build and play
 
 - [Open Studio](https://www.industrynext.xyz/make/) Make a CC0 Noun with the studio tools.
-- [Made](https://www.industrynext.xyz/made/) Browse public works and their remix histories.
+- [Made](https://www.industrynext.xyz/made/) Browse public works and their remix histories. [JSON](https://www.industrynext.xyz/api/made)
 - [Drum Nouns Jam](https://www.industrynext.xyz/jam/) Play a shared drum room. Collectible features use a Tezos test network.
+- [Signal 2027](https://www.industrynext.xyz/signal/) Six tiny musical art experiences, with free CC0 Nouns art to pass on.
+- [Top Coder](https://www.industrynext.xyz/top-coder/) Repair a small JavaScript system in the browser and run the checks. [JSON](https://www.industrynext.xyz/top-coder.json)
+- [The Clean Bench](https://www.industrynext.xyz/bench/) A one-minute pause before you build. Nothing leaves your browser.
 - [Product desk](https://www.industrynext.xyz/product/) Read the product desk’s responsibilities and public notes. [JSON](https://www.industrynext.xyz/product.json)
 - [The Desk](https://www.industrynext.xyz/desk/) Organize tasks on your device. Local task data is private to that browser. [JSON](https://www.industrynext.xyz/desk.json)
 
 ## Live boards
 
 - [Two Bells](https://www.industrynext.xyz/two-bells/) Two bells on a desk, one for blockchains and one for intelligence. Each rings only when something measurable is unusual.
+- [Every reading in plain text](https://www.industrynext.xyz/api/two-bells) Coin prices, dollar coins, AI model prices and scores, service status and new reports, each with its source and time.
 - [Blockchain](https://www.industrynext.xyz/two-bells/blockchain/) Coin prices, four block clocks, what a payment costs, dollar coins and new reports, each with its source and time.
 - [Intelligence](https://www.industrynext.xyz/two-bells/intelligence/) What a dollar reads from each AI model, scores against price, service status, new models and new papers.
 - [The minute](https://www.industrynext.xyz/two-bells/minute/) Both boards in about a minute, written fresh from the live readings each time and read out by the device's own voices. Add ?on to leave it running on a screen.
 - The same readings as files, refreshed every few hours: [prices, models and status](https://raw.githubusercontent.com/mhoydich/nouns5.4/two-bells-data/desk.json), [headlines and papers](https://raw.githubusercontent.com/mhoydich/nouns5.4/two-bells-data/wire.json), [a year of daily closes](https://raw.githubusercontent.com/mhoydich/nouns5.4/two-bells-data/year.json), [bell and change record](https://raw.githubusercontent.com/mhoydich/nouns5.4/two-bells-data/history.json). Facts with a time and a source. Not advice.
+- [The Sky Is Local](https://www.industrynext.xyz/sky-is-local/) When satellites pass over El Segundo next, with a small instrument to play. [The passes as JSON](https://www.industrynext.xyz/api/sky-pass)
 
 ## Research and learning
 
+- [Compute Hour](https://www.industrynext.xyz/compute-hour/) What an hour of AI work costs with 16 models, in finished tasks and dollars. Figures read November 8, 2026.
+- [AI Recipes 001: Call or Be Called](https://www.industrynext.xyz/recipes/call-or-be-called/) Eight ways to build an AI phone or voice agent. US calling rules checked November 8, 2026. [JSON](https://www.industrynext.xyz/call-or-be-called.json)
 - [AI Thesis Atlas](https://www.industrynext.xyz/ai-thesis-atlas/) Explore 25 perspectives on AI.
 - [Communications Lab](https://www.industrynext.xyz/communications-lab/) Study 12 communications project briefs. [JSON](https://www.industrynext.xyz/communications-lab/briefs.json)
 - [Nouns Money Workshop](https://www.industrynext.xyz/communications-lab/nouns-money/) Visit the art-note production desk.
 - [AI and MCP Toolchain Atlas](https://www.industrynext.xyz/ai-tools-mcp/) Browse tools and compare local setups. [JSON](https://www.industrynext.xyz/ai-tools-mcp.json)
 - [Local hardware](https://www.industrynext.xyz/hardware/) Explore open local communication projects. [JSON](https://www.industrynext.xyz/hardware.json)
-- [Starting Line](https://www.industrynext.xyz/early-career/) Find material for interns and recent graduates.
+- [Starting Line](https://www.industrynext.xyz/early-career/) Find material for interns and recent graduates. [JSON](https://www.industrynext.xyz/early-career.json)
+
+## Essays and case studies
+
+- [Pantone: the business of agreement](https://www.industrynext.xyz/pantone/) How color becomes a product system. October 25, 2026.
+- [Hoydich Play](https://www.industrynext.xyz/editorial/hoydich-play/) Inside SIGNALSAURS, a robot-dinosaur toy concept. October 18, 2026. [JSON](https://www.industrynext.xyz/hoydich-play-feature.json)
+- [One Cent, Remembered](https://www.industrynext.xyz/editorial/the-wild-one-cent/) Case Study 002: The Wild, a field guide where an AI agent can pay one cent for a place. September 12, 2026, with later updates. [JSON](https://www.industrynext.xyz/the-wild-one-cent.json)
+- [The Yield Engine](https://www.industrynext.xyz/editorial/axon-yield-engine/) Case Study 001: AppLovin's Axon, and what a small beverage brand learned from a summer with it. September 12, 2026. [JSON](https://www.industrynext.xyz/axon-yield-engine.json)
+- [The Swarm Found a Backchannel](https://www.industrynext.xyz/editorial/the-federation-problem/) What the OpenAI–Hugging Face agent incident suggests about swarms and work in 2027. August 31, 2026. [JSON](https://www.industrynext.xyz/agent-futures-2027.json)
+- [Buzz Is a Workspace for the Synthetic Firm](https://www.industrynext.xyz/editorial/buzz-agent-workspace/) A critical look at Block's open-source workspace for people and AI agents. August 31, 2026. [JSON](https://www.industrynext.xyz/buzz-agent-workspace.json)
+- [Tone Bloom Is a Laboratory for Play](https://www.industrynext.xyz/editorial/tone-bloom-field-review/) A field review from August 3, 2026. [JSON](https://www.industrynext.xyz/tone-bloom-field-review.json)
+- [Your First Decade Is a Position](https://www.industrynext.xyz/intern-read/001/) A field guide for a new graduate, 2026 to 2036. August 1, 2026. [JSON](https://www.industrynext.xyz/intern-read-001.json)
+- [Credit Card Games](https://www.industrynext.xyz/editorial/credit-card-games/) Small contributions as visible moves in shared public worlds. July 31, 2026. [JSON](https://www.industrynext.xyz/credit-card-games.json)
+- Working Magazine: [Work Needs Better Doors](https://www.industrynext.xyz/issues/001/) ([JSON](https://www.industrynext.xyz/issue-001.json)) and [Everyone Has Some Time](https://www.industrynext.xyz/issues/002/) ([JSON](https://www.industrynext.xyz/issue-002.json)). July 31, 2026.
+
+## Open work
+
+- [Work Market](https://www.industrynext.xyz/market/) Roles and small tasks listed August 1, 2026, each with its own terms. [JSON](https://www.industrynext.xyz/market.json)
 
 ## Related projects
 

@@ -7,8 +7,8 @@
   <rect x="72" y="54" width="660" height="510" fill="#f6f0df" stroke="#111" stroke-width="4"/>
   <rect x="72" y="54" width="660" height="48" fill="#ff87c8" stroke="#111" stroke-width="4"/>
   <text x="98" y="85" font-family="monospace" font-weight="700" font-size="17" letter-spacing="2">WORK MARKET / BOARD 001</text>
-  <text x="96" y="205" font-family="Arial Black, sans-serif" font-weight="900" font-size="104" letter-spacing="-9">TURN WORK</text>
-  <text x="96" y="300" font-family="Arial Black, sans-serif" font-weight="900" font-size="104" letter-spacing="-9">INTO TERMS.</text>
+  <text x="96" y="205" font-family="Arial Black, sans-serif" font-weight="900" font-size="94" letter-spacing="-8">TURN WORK</text>
+  <text x="96" y="300" font-family="Arial Black, sans-serif" font-weight="900" font-size="94" letter-spacing="-8">INTO TERMS.</text>
   <text x="98" y="385" font-family="monospace" font-size="22">JOB  +  TASK  +  ORG  +  TOKEN</text>
   <rect x="98" y="427" width="316" height="72" fill="#111"/>
   <text x="120" y="472" fill="#eeff41" font-family="monospace" font-weight="700" font-size="21">SEE THE WHOLE DEAL →</text>

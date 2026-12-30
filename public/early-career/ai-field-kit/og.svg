@@ -9,7 +9,7 @@
   <text x="96" y="247" fill="#101010" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="900" letter-spacing="-7">AI SERVICE</text>
   <text x="96" y="352" fill="#101010" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="900" letter-spacing="-7">DESK</text>
   <rect x="91" y="386" width="765" height="82" fill="#eaff38" stroke="#101010" stroke-width="5" transform="rotate(-1 91 386)"/>
-  <text x="119" y="441" fill="#101010" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="900" letter-spacing="-1">PICK A RECEIPT. THEN PICK THE TOOLS.</text>
+  <text x="119" y="441" fill="#101010" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="900" letter-spacing="-1">PICK A RECEIPT. THEN PICK THE TOOLS.</text>
   <circle cx="993" cy="339" r="121" fill="#ff67b5" stroke="#101010" stroke-width="8"/>
   <circle cx="993" cy="339" r="78" fill="#7ee6ff" stroke="#101010" stroke-width="5" stroke-dasharray="12 8"/>
   <text x="948" y="330" fill="#101010" font-family="Courier New, monospace" font-size="27" font-weight="900">36</text>

@@ -177,6 +177,25 @@ test('a first request has an honest receipt and one normalized private record wi
   });
 });
 
+test('agents.json describes a request this handler accepts', async () => {
+  const { intake, offers } = JSON.parse(await readFile(new globalThis.URL('../public/agents.json', import.meta.url), 'utf8'));
+  const example = payload();
+  assert.deepEqual([...intake.fields].sort(), Object.keys(example).sort());
+  for (const field of intake.fields) assert.ok(intake.field_rules[field], `${field} has a rule`);
+  for (const { id } of offers) assert.ok(intake.field_rules.offer.includes(id), id);
+  const send = input => submit(input, new FakeKV(), {
+    url: intake.api,
+    method: intake.method,
+    headers: { 'Content-Type': intake.content_type, Origin: null },
+  });
+  const accepted = await send(Object.fromEntries(intake.fields.map(field => [field, example[field]])));
+  assert.equal(accepted.response.status, 201);
+  for (const left of intake.fields) {
+    const { [left]: _gone, ...short } = payload();
+    assertRejected(await send(short), 400, `without ${left}`);
+  }
+});
+
 test('all three offers are accepted and other offer names are rejected', async () => {
   for (const offer of ['working-session', 'build-day', 'pilot-discussion']) {
     const result = await submit(payload({ offer }));

@@ -668,3 +668,5 @@ dialog p a { display: inline; min-block-size: 0; padding: 0; }
   .tb-tape-track { animation: none; }
   .tb-tape-clip { overflow-x: auto; }
 }
+
+.tb-noscript { max-width: 62ch; margin: 24px auto; padding: 0 var(--right) 0 var(--left); font-size: 17px; line-height: 1.5; }

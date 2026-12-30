@@ -1,8 +1,9 @@
 {
   "name": "Industry Next",
   "url": "https://www.industrynext.xyz/",
-  "description": "An independent AI and creative studio in El Segundo, California.",
+  "description": "Michael Hoydich's independent AI and creative studio in El Segundo, California. It builds working AI tools and prototypes for organizations, and publishes its own playable experiments and essays.",
   "guidance": "Use GET to read these public resources. Dates and terms belong to each source. Publishing, submitting an inquiry, joining a room or using a wallet is a separate action that requires user intent.",
+  "contact": "To ask about any of these services, write to mh@pointcast.xyz or use the form at https://www.industrynext.xyz/agents/#request. A program acting for somebody finds the form's address and rules under `intake` in https://www.industrynext.xyz/agents.json. Fit, scope, timing and payment are agreed before anything is booked.",
   "text": "https://www.industrynext.xyz/llms.txt",
   "sitemap": "https://www.industrynext.xyz/sitemap.xml",
   "sections": [
@@ -12,31 +13,31 @@
         {
           "title": "Industry Next",
           "url": "https://www.industrynext.xyz/",
-          "description": "An independent AI and creative studio in El Segundo, California."
-        },
-        {
-          "title": "Studio services",
-          "url": "https://www.industrynext.xyz/services/",
-          "description": "Browse the work and how to start a project.",
-          "json": "https://www.industrynext.xyz/services.json"
-        },
-        {
-          "title": "Agent services",
-          "url": "https://www.industrynext.xyz/agents/",
-          "description": "Read the Hoydich General Store service catalog and terms.",
-          "json": "https://www.industrynext.xyz/agents.json"
+          "description": "The front page: current work, field notes and how to bring a question."
         },
         {
           "title": "AI working sessions",
           "url": "https://www.industrynext.xyz/help/",
-          "description": "See the session format and preparation notes.",
+          "description": "A Working Session is $350 for 75 minutes plus preparation. A Build Day is $2,500.",
           "json": "https://www.industrynext.xyz/help.json"
+        },
+        {
+          "title": "Studio services",
+          "url": "https://www.industrynext.xyz/services/",
+          "description": "Larger builds for organizations. The Starter Kit is a fixed $50,000 for five weeks.",
+          "json": "https://www.industrynext.xyz/services.json"
         },
         {
           "title": "Expert network",
           "url": "https://www.industrynext.xyz/experts/",
-          "description": "Read the public guide to the network.",
+          "description": "A small group of experts tests an AI system for two weeks, from $12,500.",
           "json": "https://www.industrynext.xyz/experts.json"
+        },
+        {
+          "title": "Agent services",
+          "url": "https://www.industrynext.xyz/agents/",
+          "description": "The Hoydich General Store: the same sessions, for one repetitive job.",
+          "json": "https://www.industrynext.xyz/agents.json"
         }
       ]
     },
@@ -51,12 +52,29 @@
         {
           "title": "Made",
           "url": "https://www.industrynext.xyz/made/",
-          "description": "Browse public works and their remix histories."
+          "description": "Browse public works and their remix histories.",
+          "json": "https://www.industrynext.xyz/api/made"
         },
         {
           "title": "Drum Nouns Jam",
           "url": "https://www.industrynext.xyz/jam/",
           "description": "Play a shared drum room. Collectible features use a Tezos test network."
+        },
+        {
+          "title": "Signal 2027",
+          "url": "https://www.industrynext.xyz/signal/",
+          "description": "Six tiny musical art experiences, with free CC0 Nouns art to pass on."
+        },
+        {
+          "title": "Top Coder",
+          "url": "https://www.industrynext.xyz/top-coder/",
+          "description": "Repair a small JavaScript system in the browser and run the checks.",
+          "json": "https://www.industrynext.xyz/top-coder.json"
+        },
+        {
+          "title": "The Clean Bench",
+          "url": "https://www.industrynext.xyz/bench/",
+          "description": "A one-minute pause before you build. Nothing leaves your browser."
         },
         {
           "title": "Product desk",
@@ -81,9 +99,9 @@
           "description": "Two bells on a desk, one for blockchains and one for intelligence. Each rings only when something measurable is unusual."
         },
         {
-          "title": "The minute",
-          "url": "https://www.industrynext.xyz/two-bells/minute/",
-          "description": "Both boards in about a minute, written fresh from the live readings each time and read out by the device's own voices. Add ?on to leave it running on a screen."
+          "title": "Every reading in plain text",
+          "url": "https://www.industrynext.xyz/api/two-bells",
+          "description": "Coin prices, dollar coins, AI model prices and scores, service status and new reports, each with its source and time."
         },
         {
           "title": "Blockchain",
@@ -95,13 +113,35 @@
           "title": "Intelligence",
           "url": "https://www.industrynext.xyz/two-bells/intelligence/",
           "description": "What a dollar reads from each AI model, scores against price, service status, new models and new papers.",
-          "json": "https://raw.githubusercontent.com/mhoydich/nouns5.4/two-bells-data/wire.json"
+          "json": "https://raw.githubusercontent.com/mhoydich/nouns5.4/two-bells-data/desk.json"
+        },
+        {
+          "title": "The minute",
+          "url": "https://www.industrynext.xyz/two-bells/minute/",
+          "description": "Both boards in about a minute, written fresh from the live readings each time and read out by the device's own voices. Add ?on to leave it running on a screen."
+        },
+        {
+          "title": "The Sky Is Local",
+          "url": "https://www.industrynext.xyz/sky-is-local/",
+          "description": "When satellites pass over El Segundo next, with a small instrument to play.",
+          "json": "https://www.industrynext.xyz/api/sky-pass"
         }
       ]
     },
     {
       "name": "Research and learning",
       "links": [
+        {
+          "title": "Compute Hour",
+          "url": "https://www.industrynext.xyz/compute-hour/",
+          "description": "What an hour of AI work costs with 16 models, in finished tasks and dollars. Figures read November 8, 2026."
+        },
+        {
+          "title": "AI Recipes 001: Call or Be Called",
+          "url": "https://www.industrynext.xyz/recipes/call-or-be-called/",
+          "description": "Eight ways to build an AI phone or voice agent. US calling rules checked November 8, 2026.",
+          "json": "https://www.industrynext.xyz/call-or-be-called.json"
+        },
         {
           "title": "AI Thesis Atlas",
           "url": "https://www.industrynext.xyz/ai-thesis-atlas/",
@@ -133,7 +173,89 @@
         {
           "title": "Starting Line",
           "url": "https://www.industrynext.xyz/early-career/",
-          "description": "Find material for interns and recent graduates."
+          "description": "Find material for interns and recent graduates.",
+          "json": "https://www.industrynext.xyz/early-career.json"
+        }
+      ]
+    },
+    {
+      "name": "Essays and case studies",
+      "links": [
+        {
+          "title": "Pantone: the business of agreement",
+          "url": "https://www.industrynext.xyz/pantone/",
+          "description": "How color becomes a product system. October 25, 2026."
+        },
+        {
+          "title": "Hoydich Play",
+          "url": "https://www.industrynext.xyz/editorial/hoydich-play/",
+          "description": "Inside SIGNALSAURS, a robot-dinosaur toy concept. October 18, 2026.",
+          "json": "https://www.industrynext.xyz/hoydich-play-feature.json"
+        },
+        {
+          "title": "One Cent, Remembered",
+          "url": "https://www.industrynext.xyz/editorial/the-wild-one-cent/",
+          "description": "Case Study 002: The Wild, a field guide where an AI agent can pay one cent for a place. September 12, 2026, with later updates.",
+          "json": "https://www.industrynext.xyz/the-wild-one-cent.json"
+        },
+        {
+          "title": "The Yield Engine",
+          "url": "https://www.industrynext.xyz/editorial/axon-yield-engine/",
+          "description": "Case Study 001: AppLovin's Axon, and what a small beverage brand learned from a summer with it. September 12, 2026.",
+          "json": "https://www.industrynext.xyz/axon-yield-engine.json"
+        },
+        {
+          "title": "The Swarm Found a Backchannel",
+          "url": "https://www.industrynext.xyz/editorial/the-federation-problem/",
+          "description": "What the OpenAI–Hugging Face agent incident suggests about swarms and work in 2027. August 31, 2026.",
+          "json": "https://www.industrynext.xyz/agent-futures-2027.json"
+        },
+        {
+          "title": "Buzz Is a Workspace for the Synthetic Firm",
+          "url": "https://www.industrynext.xyz/editorial/buzz-agent-workspace/",
+          "description": "A critical look at Block's open-source workspace for people and AI agents. August 31, 2026.",
+          "json": "https://www.industrynext.xyz/buzz-agent-workspace.json"
+        },
+        {
+          "title": "Tone Bloom Is a Laboratory for Play",
+          "url": "https://www.industrynext.xyz/editorial/tone-bloom-field-review/",
+          "description": "A field review from August 3, 2026.",
+          "json": "https://www.industrynext.xyz/tone-bloom-field-review.json"
+        },
+        {
+          "title": "Your First Decade Is a Position",
+          "url": "https://www.industrynext.xyz/intern-read/001/",
+          "description": "A field guide for a new graduate, 2026 to 2036. August 1, 2026.",
+          "json": "https://www.industrynext.xyz/intern-read-001.json"
+        },
+        {
+          "title": "Credit Card Games",
+          "url": "https://www.industrynext.xyz/editorial/credit-card-games/",
+          "description": "Small contributions as visible moves in shared public worlds. July 31, 2026.",
+          "json": "https://www.industrynext.xyz/credit-card-games.json"
+        },
+        {
+          "title": "Working Magazine 001: Work Needs Better Doors",
+          "url": "https://www.industrynext.xyz/issues/001/",
+          "description": "July 31, 2026.",
+          "json": "https://www.industrynext.xyz/issue-001.json"
+        },
+        {
+          "title": "Working Magazine 002: Everyone Has Some Time",
+          "url": "https://www.industrynext.xyz/issues/002/",
+          "description": "July 31, 2026.",
+          "json": "https://www.industrynext.xyz/issue-002.json"
+        }
+      ]
+    },
+    {
+      "name": "Open work",
+      "links": [
+        {
+          "title": "Work Market",
+          "url": "https://www.industrynext.xyz/market/",
+          "description": "Roles and small tasks listed August 1, 2026, each with its own terms.",
+          "json": "https://www.industrynext.xyz/market.json"
         }
       ]
     },
