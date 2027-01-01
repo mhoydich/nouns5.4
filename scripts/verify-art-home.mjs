@@ -120,7 +120,11 @@ assert.match(details[0], /^<details\b[^>]*>\s*<summary\b[^>]*>[\s\S]+<\/summary>
 assert.match(details[0], /<nav\b/);
 assert.equal(byTag("form").length, 0, "intake remains on established routes");
 for (const { attrs } of tags) assert.ok(!Object.keys(attrs).some((name) => /^on[a-z]+$/i.test(name)), "no inline event handlers");
-const runtimeScripts = byTag("script").filter(({ attrs }) => attrs.type !== "application/ld+json");
+// One inline line is allowed: the year in the footer, which looks after itself. Without JavaScript the footer still has a year in it.
+const inlineScripts = [...home.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(([, code]) => code);
+assert.deepEqual(inlineScripts, ["document.write(new Date().getFullYear())"], "the only inline script is the year in the footer");
+assert.match(home, /© 2026–<script>[^<]*<\/script><noscript>2027<\/noscript> INDUSTRY NEXT/, "the footer has a year with or without JavaScript");
+const runtimeScripts = byTag("script").filter(({ attrs }) => attrs.src);
 assert.deepEqual(
   runtimeScripts.map(({ attrs }) => attrs.src),
   ["https://pointcast.xyz/open-ad-network.js", "https://pointcast.xyz/visits.js"],
